@@ -85,13 +85,13 @@ cases:
     fixture: external-production-artifact
   - id: external-production-v3-1-long-math-table
     title: 匿名外部生产样本 v3.1：真实数据表中的长 MathML
-    fixture: "anonymous-production-sample-v3.1.epub#sha256=d10243cd21fb691b49de13c3ce086503dff3ab16fdbcc884013a5bef4ca0b78e"
+    fixture: "anonymous-production-sample-v3.1.epub（产物身份与 SHA 留在本地书级记录）"
   - id: external-production-v3-1-image-sizing
     title: 匿名外部生产样本 v3.1：单图百分比宽度与并排比例
-    fixture: "anonymous-production-sample-v3.1.epub#sha256=d10243cd21fb691b49de13c3ce086503dff3ab16fdbcc884013a5bef4ca0b78e"
+    fixture: "anonymous-production-sample-v3.1.epub（产物身份与 SHA 留在本地书级记录）"
   - id: external-production-note-icon-inline
     title: 匿名外部生产样本：注释图标前后断行
-    fixture: "anonymous-note-icon-inline.epub#sha256=0c7338e8cb90112fd1ba629061003b6357558ba43f6c9b9641154c1c7318e0b4"
+    fixture: "anonymous-note-icon-inline.epub（产物身份与 SHA 留在本地书级记录）"
   - id: external-production-duokan-caption
     title: 匿名外部生产样本：多看 figure/figcaption 图注对齐
     fixture: "anonymous-duokan-production-sample.epub（产物身份与 SHA 留在本地书级制作说明）"
@@ -730,7 +730,7 @@ expectations:
     case: external-production-v2-copyright-math
     status: warn
     reader_version: "3.106"
-    artifact: "anonymous-production-sample-v2.epub#sha256=43eab14f3dec4645fb25ee5d830de1e3431d3423d61c97ad925fc6b1feb50ec2"
+    artifact: "anonymous-production-sample-v2.epub（产物身份与 SHA 留在本地书级记录）"
     failed_page: none
     issue: "用户已确认本书此前 v2 的线性版权页、HTML 布局表编号公式和 MathML/STIX Two Math 路径可用。本次最终包沿用该结构并新增 36 处行内 MathML、12 幅无损索引色 PNG 修复图；结构校验与优化前后逐像素核对通过，但该精确 SHA 尚未重新完成 GUI 视觉复测。"
     action: "保留为单书证据并标记 warn；将最终 SHA 重新导入 Kindle Previewer，检查版权页、行内公式、编号公式和大字号后才改为 pass。"
@@ -739,7 +739,7 @@ expectations:
     case: external-production-v2-copyright-math
     status: warn
     reader_version: "0.11.20 (20260720.043916)"
-    artifact: "anonymous-production-sample-v2.epub#sha256=43eab14f3dec4645fb25ee5d830de1e3431d3423d61c97ad925fc6b1feb50ec2"
+    artifact: "anonymous-production-sample-v2.epub（产物身份与 SHA 留在本地书级记录）"
     failed_page: none
     issue: "用户已确认本书此前 v2 的线性版权页、HTML 布局表编号公式和 MathML/STIX Two Math 路径可用。本次最终包沿用该结构并新增 36 处行内 MathML、12 幅无损索引色 PNG 修复图；结构校验与优化前后逐像素核对通过，但该精确 SHA 尚未重新完成 GUI 视觉复测。"
     action: "保留为单书证据并标记 warn；将最终 SHA 重新导入 Readest，检查版权页、行内公式、编号公式和字体覆盖后才改为 pass。"
@@ -749,7 +749,7 @@ expectations:
     status: warn
     reader_version: "8.5 (6570)"
     profile: "默认字号、放大一级、再放大一级"
-    artifact: "anonymous-production-sample-v3.1.epub#sha256=d10243cd21fb691b49de13c3ce086503dff3ab16fdbcc884013a5bef4ca0b78e"
+    artifact: "anonymous-production-sample-v3.1.epub（产物身份与 SHA 留在本地书级记录）"
     failed_page: none
     issue: "历史观察（无截图/日志，2026-09-28 降为 warn）：真实 rowspan=4/3 的分组在默认字号与放大一级保持连续；再放大一级时阅读器允许拆栏或分页，但行序与分组关系未错位。"
     action: "保留真实 rowspan 和紧凑单元格；不为极大字号强压整表，也不把允许分页误判为失败。"
@@ -759,7 +759,7 @@ expectations:
     status: warn
     reader_version: "0.11.20 (20260720.043916)"
     profile: "字号 26–27"
-    artifact: "anonymous-production-sample-v3.1.epub#sha256=d10243cd21fb691b49de13c3ce086503dff3ab16fdbcc884013a5bef4ca0b78e"
+    artifact: "anonymous-production-sample-v3.1.epub（产物身份与 SHA 留在本地书级记录）"
     failed_page: none
     issue: "历史观察（无截图/日志，2026-09-28 降为 warn）：表内 MathML 为 0.88em 时两条长公式右端截断；只在该表作用域内调为 0.78em 后，7 行公式完整留在固定公式列内。"
     action: "保持 rowspan、列宽和 table 外壳不变，只给表内 MathML 留相对字号余量；撤回 max-content、横向滚动与 overflow:hidden 候选。"
@@ -770,7 +770,7 @@ expectations:
     reader_version: "3.106"
     profile: "表格分类；Kindle 电子书阅读器"
     font_size: 10
-    artifact: "anonymous-production-sample-v3.1.epub#sha256=d10243cd21fb691b49de13c3ce086503dff3ab16fdbcc884013a5bef4ca0b78e"
+    artifact: "anonymous-production-sample-v3.1.epub（产物身份与 SHA 留在本地书级记录）"
     failed_page: none
     issue: "历史观察（无截图/日志，2026-09-28 降为 warn）：7 行数据表、rowspan=4/3 分组和公式列均完成转换，未出现行序、分组或公式编号错配。"
     action: "保留真实表格语义与紧凑公式列；最终 Kindle 实机仍列为交付前抽查项。"
@@ -781,7 +781,7 @@ expectations:
     reader_version: "3.106"
     profile: "Kindle 电子书阅读器；Publisher Font"
     font_size: 4
-    artifact: "anonymous-production-sample-v3.1.epub#sha256=d10243cd21fb691b49de13c3ce086503dff3ab16fdbcc884013a5bef4ca0b78e"
+    artifact: "anonymous-production-sample-v3.1.epub（产物身份与 SHA 留在本地书级记录）"
     failed_page: none
     issue: "历史观察（无截图/日志，2026-09-28 降为 warn）：移除通用修复图 width:100% 对单图百分比宽度的覆盖，并按源图框比例设置两组并排容器后，抽查图未再撑满页面，并排关系与图题未错位。"
     action: "通用图片规则只限制 max-width/height；展示宽度留给 figure 或单图作用域，并排比例按源图框而不是后期视觉缩放确定。"
@@ -791,7 +791,7 @@ expectations:
     status: warn
     reader_version: pending-user-version
     profile: "2026-10-02 用户多看试读；设备、主题和字号未记录"
-    artifact: "anonymous-note-icon-inline.epub#sha256=0c7338e8cb90112fd1ba629061003b6357558ba43f6c9b9641154c1c7318e0b4"
+    artifact: "anonymous-note-icon-inline.epub（产物身份与 SHA 留在本地书级记录）"
     issue: "用户报告修改前注释图标前后都断行；测试副本仅把图标 img 的 display:block 改为 inline，用户反馈试读正常。尚缺完整版本、设备和截图/日志，记录观察而非 pass。"
     action: "原件与测试副本保留在用户本地；补充多看完整版本和截图/日志后复核。同类 demo 02 / 05 的窄屏与大字号仍需独立实测。"
     workaround: "仅在原图标规则中调整 img 的 display，链接、sup、尺寸与其他成员内容保持原样；见手册 §7.2.1，不对所有图片套用。"
@@ -1023,7 +1023,7 @@ expectations:
     outcome: broken
     reader_version: "DuokanReader 5.9.1（macOS）"
     profile: "2026-11-08 用户试读；默认设置"
-    artifact: "anonymous-duokan-image-diag-E.epub#sha256=48cbc46a6fb0d7c85770f93f8375ddff4e511e7e47aaa45e8d91cd4fc4853918"
+    artifact: "anonymous-duokan-image-diag-E.epub（产物身份与 SHA 留在本地书级记录）"
     failed_page: v12
     issue: "用户报告 1–11 都显示（整图/切片、普通块/浮动块、RGBA PNG/调色板 PNG/JPG），未提 12；12 与 3 只差外层 div 多一个 duokan-image-static，判为不显示。旁证：同书切图样本第二版给横幅、立柱、小幅浮动图外层都加了该 class，多看里整页无图，去掉后显示。用户测的是同脚本较早一次构建，记录的 artifact 为同脚本重建，SHA 不同。"
     action: "多看路线的普通块图、浮动图不要加 duokan-image-static。另一匿名外部样本（EPUB2，百分比写在 <img width> 属性）带它能显示，差异原因未查。补 12 号截图后可确认。"
@@ -1034,7 +1034,7 @@ expectations:
     outcome: enhanced
     reader_version: "DuokanReader 5.9.1（macOS）"
     profile: "2026-11-08 用户试读；默认设置"
-    artifact: "anonymous-gamma-slice-D.epub#sha256=6b1c4a1f4d67a807969f3f435d8efca16f0fa1e100cd4987f5cfd4c9b26fd6f4"
+    artifact: "anonymous-gamma-slice-D.epub（产物身份与 SHA 留在本地书级记录）"
     failed_page: none
     issue: "丙（横幅宽 100% 左浮动，立柱 clear:left 左浮动叠在下方）接缝紧贴，章题和正文排在立柱右边；用户比较甲、乙（图放进 h1 开头）后认为丙最好。更早的负边距 + 空 div 占位写法章题压图（空 div 的百分比 padding 无效）。"
     action: "多看用丙。用户截图在会话中，未入库，故记 warn（观察）而非 pass；补截图后可改 pass。artifact 为同一源码的重建包（实测包已被构建覆盖），SHA 与实测时不同。"
@@ -1044,7 +1044,7 @@ expectations:
     outcome: degraded
     reader_version: "4.0.4"
     profile: "2026-11-08 用户 GUI 预览；Kindle 电子书阅读器竖屏；出版商字体；字号 4–7；高级排版开"
-    artifact: "anonymous-gamma-slice-D.epub#sha256=6b1c4a1f4d67a807969f3f435d8efca16f0fa1e100cd4987f5cfd4c9b26fd6f4"
+    artifact: "anonymous-gamma-slice-D.epub（产物身份与 SHA 留在本地书级记录）"
     failed_page: g1-slice / g1-h1col / g1-h1all
     issue: "左浮动的立柱不接在前面的横幅下，而是与下一个块（章题）的顶对齐，中间留缝。试过：横幅普通块 + 立柱浮动；横幅、立柱都浮动且立柱 clear:left（Kindle 不让两个浮动相叠）；立柱放进 h1 开头（甲）；横幅、立柱都放进 h1（乙）。都留缝，乙最小。外层 font-size:0、line-height:0、图 vertical-align:top 无效（推断 Kindle 不认 font-size:0，图仍带行高）。另：Γ 图高于一页（约 1.39 倍宽）时立柱被单独缩放，与横幅错位；整体缩到 1.1 倍宽以内后对齐。CLI 转换 Success、0 error。"
     action: "Kindle 切图接受细缝（乙）；需要无缝时改用整图或 page-image 配方。artifact 为同一源码的重建包，SHA 与实测时不同。"
@@ -1148,7 +1148,7 @@ expectations:
     outcome: enhanced
     reader_version: pending-user-version
     profile: "2026-11-26 用户实测；版本、设备、主题未记录；无截图"
-    artifact: "anonymous-read-along-edition.epub（书级私有：一本英文插图小说的有声同步变体，单个 m4b 切章、whisper small.en DTW 词时间）#sha256=39b79b4c15c623557ab507431fd5019ae29597d1988e6244b6198b47c26dcf32"
+    artifact: "anonymous-read-along-edition.epub（书级私有：一本英文插图小说的有声同步变体，单个 m4b 切章、whisper small.en DTW 词时间；指纹留在本地书级记录）"
     failed_page: none
     issue: "用户报告能播放原录音并逐句高亮，未发现其他问题。此前一版（token 时间戳）用户报过一次没高亮，原因是整段词被压到段首和插图段背景色被图片盖住；本版已改为 DTW 词时间、句子首尾相接、插图段描边。"
     action: "补 Reeden 版本号和播放中截图后可升为 pass；深色主题下高亮可见性、跨页翻页跟随未单独确认。"
@@ -1158,7 +1158,7 @@ expectations:
     outcome: enhanced
     reader_version: pending-user-version
     profile: "2026-11-26 用户实测；版本、设备、主题未记录；无截图"
-    artifact: "anonymous-read-along-edition.epub（同上）#sha256=39b79b4c15c623557ab507431fd5019ae29597d1988e6244b6198b47c26dcf32"
+    artifact: "anonymous-read-along-edition.epub（同上；指纹留在本地书级记录）"
     failed_page: none
     issue: "用户报告能播放并逐句高亮，未发现其他问题。"
     action: "补 Readest 版本号和播放中截图后可升为 pass；深色主题、跨页翻页跟随未单独确认。"

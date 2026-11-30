@@ -88,13 +88,11 @@ FFmpeg 9.1.
 
 ## Local Cover-Structure Reference: local-cover-sample-01
 
-- Source: a user-supplied local EPUB identified as `local-cover-sample-01`.
-  The book title, source filename and author / translator / producer names are
-  intentionally omitted from this repository note. The SHA-256 below identifies
-  the inspected artifact. No public download link or redistribution permission
-  was supplied.
-- SHA-256 inspected on 2026-10-02:
-  `619ba5fbd51b9b3b4a34355427c70ad37bd3ee814c75966a863dcc427a074304`.
+- Source: a user-supplied local EPUB identified as `local-cover-sample-01`,
+  inspected read-only on 2026-10-02. The book title, source filename, author /
+  translator / producer names and the artifact SHA-256 are kept in a local
+  private record only, per the de-identification rule in `AGENTS.md`. No public
+  download link or redistribution permission was supplied.
 - Scope: read-only analysis of ordinary cover references, the registered
   `cover~slim.png` resource and the `duokan-page-fullscreen` spine property.
   No EPUB, book text, image or font is retained in this repository.
@@ -121,9 +119,9 @@ FFmpeg 9.1.
 ## Local Note-Icon Structure Reference: note-icon-inline-sample-01
 
 - Source: a user-supplied local EPUB and the user's Duokan trial-reading feedback
-  on 2026-10-02. The title, source filename and contributor names are omitted.
-- Original SHA-256: `7b06bec9e3577c998871f236f22a1fe3582602fea805b788fe1da2acb5f54476`.
-- Test-copy SHA-256: `0c7338e8cb90112fd1ba629061003b6357558ba43f6c9b9641154c1c7318e0b4`.
+  on 2026-10-02. The title, source filename, contributor names and original /
+  test-copy SHA-256 digests are kept in a local private record only, per the
+  de-identification rule in `AGENTS.md`.
 - Scope: one note-icon CSS declaration changed from `display:block` to `inline`;
   structural facts and anonymous feedback are recorded in
   [the handbook](docs/final/EPUB%203%20终极实践手册.md), section 7.2.1.
@@ -160,15 +158,13 @@ the dependency is not used to serialize or reformat existing stylesheets.
 The upstream project is MIT-licensed; the exact module version is recorded in
 `go.mod` and `go.sum`.
 
-## Local Style-Only Reference: 《悲惨世界》
+## Local Style-Only Reference: local-style-sample-01
 
-- Source: a user-supplied local EPUB named `悲惨世界1.2[雨果]_epub3.epub`;
-  no copy of the EPUB is stored in this repository and no public source link
+- Source: a user-supplied local EPUB, inspected read-only on 2026-08-26. The
+  book title, source filename, contributor metadata and artifact SHA-256 are kept
+  in a local private record only, per the de-identification rule in `AGENTS.md`.
+  No copy of the EPUB is stored in this repository and no public source link
   was supplied.
-- Author metadata: 雨果 (Victor Hugo). The package does not identify a
-  translator, publisher, ISBN, or license.
-- SHA-256 inspected on 2026-08-26:
-  `49efa8a736296e4167b515cf47bcc568776a9fd19d7fc7548e50194c799d4579`.
 - Scope: local inspection of EPUB 3 / Duokan-compatible CSS patterns such as
   illustration floats and note markup. It is not a textual collation source,
   a layout template, or redistributable project material.

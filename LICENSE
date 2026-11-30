@@ -6,7 +6,7 @@ This repository uses a dual-license structure.
 
 ## Documentation
 
-Original documentation prose, handbook material, reference tables, and written project notes under `docs/` and `README.md` are licensed under the Creative Commons Attribution 4.0 International License.
+Original documentation prose, handbook material, reference tables, and written project notes under `docs/` and root documentation files (`README.md`, `README.en.md`, `AGENTS.md`, `CONTRIBUTING.md`, `CHANGELOG.md`) are licensed under the Creative Commons Attribution 4.0 International License.
 
 SPDX-License-Identifier: CC-BY-4.0
 

@@ -1,6 +1,6 @@
 # 阅读器矩阵
 
-不同阅读器对 EPUB 3 和 CSS 的支持差异很大。本仓把兼容性实测写进 [reader-matrix.yaml](../final/reader-matrix.yaml)，不要只凭直觉改规则。
+不同阅读器对 EPUB 3 和 CSS 的支持差异很大。本仓把兼容性实测写进 [reader-matrix.yaml](../../docs/final/reader-matrix.yaml)，不要只凭直觉改规则。
 
 > matrix 现状以 `warn`（待复测 / provisional）为主，`pass` 较少。`warn` 不代表坏，而是「尚未在该 reader + 版本上确认」。把它当「已知风险地图」，不要当「全绿放行清单」。
 
@@ -14,7 +14,7 @@
 | Readest | 新兴跨平台对照 | 中文 EPUB 体验友好 | 仍需版本记录 |
 | KOReader | 电子墨水设备保守降级对照 | 支持 EPUB，允许覆盖字体与样式 | 自定义引擎与设备环境会放大 CSS 差异 |
 
-Readium 是阅读系统工具链与生态，不是单一终端 App。Thorium 基于 Readium Desktop toolkit；“Thorium 实测通过”不能自动外推为所有 Readium 下游 App 都通过。结构、EPUB2 / EPUB3 和渐进兼容策略见 [进阶：结构与兼容](进阶-结构与兼容.md)。
+Readium 是阅读系统工具链与生态，不是单一终端 App。Thorium 基于 Readium Desktop toolkit；“Thorium 实测通过”不能自动外推为所有 Readium 下游 App 都通过。结构、EPUB2 / EPUB3 和渐进兼容策略见 [进阶：结构与兼容](../../docs/how-to/epub-structure-and-compat.md)。
 
 ## 我该测哪个阅读器？
 

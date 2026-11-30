@@ -708,12 +708,7 @@ sup.note-marker > a.noteref-icon > img {
 
 **匿名生产样本回填（2026-10-02）：** `note-icon-inline-sample-01` 中有 10 个注释图标入口，图标与前后文字同属一个段落，没有额外的 `<br>` 或硬换行。测试副本只修改 `OEBPS/Styles/main.css` 中上述图片规则的一个 `display` 声明，由 `block` 改为 `inline`；其他 ZIP 成员内容一致，ZIP CRC 和 EPUB mimetype 打包检查通过。用户在多看重新试读后反馈“我试了，是好的”。
 
-| 产物 | SHA-256 |
-| --- | --- |
-| 修改前 | `7b06bec9e3577c998871f236f22a1fe3582602fea805b788fe1da2acb5f54476` |
-| 行内图标测试副本 | `0c7338e8cb90112fd1ba629061003b6357558ba43f6c9b9641154c1c7318e0b4` |
-
-原文件与测试副本均保留在用户本地。样本身份与保留范围见 [THIRD_PARTY.md](../../THIRD_PARTY.md)。多看的完整版本、设备和截图尚未提供，在 [reader-matrix](reader-matrix.yaml) 中以 `external-production-note-icon-inline` / `warn` 记录用户试读观察；不据此推断已解决所有阅读器的图标行高、弹窗或行尾标点问题。
+原文件、测试副本及对应 SHA-256 指纹均保留在用户本地私有记录中（按 `AGENTS.md` 脱敏规范不入主仓）。样本身份与保留范围见 [THIRD_PARTY.md](../../THIRD_PARTY.md)。多看的完整版本、设备和截图尚未提供，在 [reader-matrix](reader-matrix.yaml) 中以 `external-production-note-icon-inline` / `warn` 记录用户试读观察；不据此推断已解决所有阅读器的图标行高、弹窗或行尾标点问题。
 
 ### 7.3 叠加多看 fallback
 
@@ -1061,8 +1056,7 @@ demo 覆盖常用组合：`mfrac`、`msqrt`、`mroot`、`msub`、`msup`、`msubs
 
 HTML table 是经过目标版本实测后的保守布局，不是“Kindle 100% 兼容”声明；完整样式和方程组示例见 `docs/how-to/mathml-equation-layout.md`，证据必须记录 artifact、SHA、阅读器名称和版本。
 
-**单书案例，不构成通用硬规则：**匿名外部生产样本 v3.1 补了一条窄证据。精确 artifact
-`d10243cd21fb691b49de13c3ce086503dff3ab16fdbcc884013a5bef4ca0b78e` 中，真实
+**单书案例，不构成通用硬规则：**匿名外部生产样本 v3.1 补了一条窄证据（产物身份与 SHA 留在本地书级记录）。该样本中，真实
 `rowspan` 分组在 Apple Books 8.5 与 Kindle Previewer 3.106 的指定字号保持关系；
 长 MathML 的截断修复只在 Readest 0.11.20 明确验证。该修复仅在表作用域内把 MathML
 从 `0.88em` 调到 `0.78em`，没有改跨行关系、列宽或公式结构，也没有加入

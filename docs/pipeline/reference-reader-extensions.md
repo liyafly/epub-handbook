@@ -23,11 +23,7 @@ Reeden 的官方文档明确列出多看标记的兼容别名，包括整屏图�
 
 ## 2. 本地封面样本
 
-输入身份见 [THIRD_PARTY.md](../../THIRD_PARTY.md) 的 `local-cover-sample-01` 条目；不记录具体书名、源文件名或作者信息。只读检查的 EPUB SHA-256 为：
-
-```text
-619ba5fbd51b9b3b4a34355427c70ad37bd3ee814c75966a863dcc427a074304
-```
+输入身份见 [THIRD_PARTY.md](../../THIRD_PARTY.md) 的 `local-cover-sample-01` 条目；书名、源文件名、作者信息和 SHA-256 指纹均按 `AGENTS.md` 脱敏规范只留在本地私有记录。
 
 | 包内资源 | 已核对事实 |
 | --- | --- |
@@ -52,14 +48,7 @@ Reeden 的官方文档明确列出多看标记的兼容别名，包括整屏图�
 
 不实现该扩展的阅读器，按此 XHTML 的显式引用应加载 `cover.png`；实际尺寸、留白和分页仍由其 SVG/页面渲染决定。`duokan-page-fullscreen` 标记表达整屏页意图，本身既不指定 slim 资源路径，也不会产生一张长屏图片。
 
-资源复核值：
-
-| 成员 | SHA-256 |
-| --- | --- |
-| `OEBPS/content.opf` | `48e9795a1bcef4068b5b551ea8dac76f925254d5541bf5b33af6265d70a067b5` |
-| `OEBPS/Text/cover.xhtml` | `e03bee7a0ad2575bed79c101782547dbe7afb432423cdab0632d11d268fa6950` |
-| `OEBPS/Images/cover.png` | `6a033205ce55af7d03a72526e3932a111faa609da01810b5d8c4a652137c40a2` |
-| `OEBPS/Images/cover~slim.png` | `14ed50ae1f4c04649f9b035eff29d7eefe804910182771c62cdc52215efa8ca5` |
+包内相关成员的 SHA-256 复核值同样保留在本地私有记录中。
 
 ### 2.1 第二个样本：local-cover-sample-02
 

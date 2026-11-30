@@ -42,8 +42,6 @@
 
    若本地 checkout 含有被忽略的 `work-epub/` 书稿，Go 的 `./...` 仍会发现其中的脚本目录。此时本地使用下面列出的根包、`cmd` 与 `internal` 包集合；在干净 checkout 和 CI 中继续运行完整 `./...` 检查。pre-commit hook 只提供快反馈。
 
-   修改 `docs/final/EPUB 3 HTML CSS 属性速查表.md` 时，必须同步重新生成或手工同步同名 `.html` 派生文件，并核对主体内容一致。
-
    ```sh
    go build . ./cmd/... ./internal/...
    go test -count=1 . ./cmd/... ./internal/...
@@ -104,4 +102,4 @@
 
 ## 许可
 
-提 PR 即视为同意你的贡献按本仓许可证（代码 MIT、文档参照 [THIRD_PARTY.md](THIRD_PARTY.md)）发布。
+提 PR 即视为同意你的贡献按本仓许可证（代码 [MIT](LICENSES/MIT.txt)、文档 [CC BY 4.0](LICENSES/CC-BY-4.0.txt)，详见 [LICENSE](LICENSE)；第三方材料边界见 [THIRD_PARTY.md](THIRD_PARTY.md)）发布。

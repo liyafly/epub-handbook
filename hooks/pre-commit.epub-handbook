@@ -11,7 +11,7 @@ cd "$ROOT"
 changed=$(git diff --cached --name-only)
 
 git diff --check --cached
-go build ./...
+go build . ./cmd/... ./internal/...
 go test ./internal/archguard/
 
 if printf '%s\n' "$changed" | grep -Eq '^(templates/epub-style-demo/|docs/final/)'; then

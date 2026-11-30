@@ -1,6 +1,6 @@
 # 测自己的 EPUB
 
-跑通 [做一本书](做一本书.md) 之后，你可以把自己的 EPUB 跑一遍这套工具链。
+跑通 [做一本书](../../docs/guide/quick-start.md) 之后，你可以把自己的 EPUB 跑一遍这套工具链。
 
 ## 0. 准备
 
@@ -29,7 +29,7 @@ error 必须修，warning 看情况记录。
 cp "$W/source.epub" "$W/source-copy.epub"
 ```
 
-按 [EPUB diff review](../pipeline/epub-diff-review.md) 用 Calibre Editor 比较 `$W/source.epub` 与 `$W/source-copy.epub`。
+按 [EPUB diff review](../../docs/pipeline/epub-diff-review.md) 用 Calibre Editor 比较 `$W/source.epub` 与 `$W/source-copy.epub`。
 
 - 期望：所有文件 unchanged。
 - 如果 Calibre 报差异：说明拷贝过程中改动了文件，重新拷贝。
@@ -50,7 +50,7 @@ epub run epub.font.coverage.analyze --input "$W/source.epub" --json
 
 ## 4. 决定是否清洗
 
-把 nav.audit / 精排分析 / findings 对照 [cleanup-flow.md](../pipeline/cleanup-flow.md)：
+把 nav.audit / 精排分析 / findings 对照 [cleanup-flow.md](../../docs/pipeline/cleanup-flow.md)：
 
 - 红线很多（文本错误、缺核心 metadata）-> 不要清洗，先回到源头校对。
 - 不是 EPUB3 或缺 nav -> 先走 `epub run epub.package.migrate.epub3` 生成 EPUB3 基线。
