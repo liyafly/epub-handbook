@@ -1,0 +1,102 @@
+package pipeline
+
+import (
+	"os"
+	"path/filepath"
+	"strings"
+	"testing"
+	"time"
+)
+
+var probeOld = time.Date(2001, 1, 1, 0, 0, 0, 0, time.UTC)
+
+func probeLegacyBook(t *testing.T, h *bookHarness) (book, work, dist string) {
+	t.Helper()
+	src := h.newBook("")
+	book = filepath.Join(t.TempDir(), "probe legacy")
+	work = filepath.Join(book, "03 制作工作区")
+	if err := os.MkdirAll(work, 0o755); err != nil {
+		t.Fatal(err)
+	}
+	if err := os.Rename(filepath.Join(src, "epub"), filepath.Join(work, "epub")); err != nil {
+		t.Fatal(err)
+	}
+	mustWrite(t, filepath.Join(book, "build.sh"), "#!/bin/sh\nexport EPUB_OUTPUT_NAME='probe.epub'\nexec sh \"$X/build.sh\" \"$(dirname \"$0\")\" \"$@\"\n")
+	if code := h.run(book, "build"); code != 0 {
+		t.Fatalf("legacy build = %d: %s", code, h.err)
+	}
+	return book, work, filepath.Join(work, "dist", "probe.epub")
+}
+
+func probeRows(t *testing.T, work string) int {
+	return strings.Count(mustRead(t, filepath.Join(work, "交付记录.tsv")), "\n")
+}
+
+func TestProbeLegacyIdenticalKeepsMtime(t *testing.T) {
+	h := newBookHarness(t)
+	book, _, dist := probeLegacyBook(t, h)
+	if err := os.Chtimes(dist, probeOld, probeOld); err != nil {
+		t.Fatal(err)
+	}
+	if code := h.run(book, "build"); code != 0 {
+		t.Fatalf("rebuild = %d: %s", code, h.err)
+	}
+	st, err := os.Stat(dist)
+	if err != nil || !st.ModTime().Equal(probeOld) {
+		t.Fatalf("identical rebuild rewrote dist (mtime %v)", st.ModTime())
+	}
+}
+
+func TestProbeLegacyIdenticalNoDuplicateRow(t *testing.T) {
+	h := newBookHarness(t)
+	book, work, _ := probeLegacyBook(t, h)
+	before := probeRows(t, work)
+	if code := h.run(book, "build"); code != 0 {
+		t.Fatalf("rebuild = %d: %s", code, h.err)
+	}
+	if after := probeRows(t, work); after != before {
+		t.Fatalf("identical rebuild changed delivery log rows %d -> %d", before, after)
+	}
+}
+
+func TestProbeLegacyChangedStillWritesAndLogs(t *testing.T) {
+	h := newBookHarness(t)
+	book, work, dist := probeLegacyBook(t, h)
+	if code := h.run(book, "build"); code != 0 { // identical rebuild first
+		t.Fatalf("rebuild = %d: %s", code, h.err)
+	}
+	before, oldSHA := probeRows(t, work), sha(t, dist)
+	opf := filepath.Join(work, "epub", "OEBPS", "package.opf")
+	mustWrite(t, opf, mustRead(t, opf)+"\n")
+	if code := h.run(book, "build"); code != 0 {
+		t.Fatalf("changed rebuild = %d: %s", code, h.err)
+	}
+	if sha(t, dist) == oldSHA {
+		t.Fatal("changed source did not produce a new dist")
+	}
+	if after := probeRows(t, work); after != before+1 {
+		t.Fatalf("changed rebuild must append exactly one row: %d -> %d", before, after)
+	}
+	if strings.TrimSpace(mustRead(t, filepath.Join(work, ".pipeline", "dist-sha256"))) != sha(t, dist) {
+		t.Fatal("receipt not updated after a change")
+	}
+}
+
+func TestProbeNewLayoutIdenticalKeepsMtime(t *testing.T) {
+	h := newBookHarness(t)
+	dir := h.newBook("")
+	if code := h.run(dir, "build"); code != 0 {
+		t.Fatalf("build = %d: %s", code, h.err)
+	}
+	dist := filepath.Join(dir, "out", "book.epub")
+	if err := os.Chtimes(dist, probeOld, probeOld); err != nil {
+		t.Fatal(err)
+	}
+	if code := h.run(dir, "build"); code != 0 {
+		t.Fatalf("rebuild = %d: %s", code, h.err)
+	}
+	st, _ := os.Stat(dist)
+	if !st.ModTime().Equal(probeOld) {
+		t.Fatalf("identical rebuild rewrote new-layout dist")
+	}
+}

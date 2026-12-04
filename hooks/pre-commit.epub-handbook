@@ -12,7 +12,7 @@ changed=$(git diff --cached --name-only)
 
 git diff --check --cached
 go build . ./cmd/... ./internal/...
-go test ./internal/archguard/ ./internal/docguard/
+go test -count=1 ./internal/archguard/ ./internal/docguard/
 test -z "$(gofmt -l cmd internal)"
 test -z "$(go fix -diff . ./cmd/... ./internal/... 2>/dev/null)" || { echo "run: go fix . ./cmd/... ./internal/..." >&2; exit 1; }
 
