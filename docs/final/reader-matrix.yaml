@@ -216,6 +216,9 @@ cases:
   - id: slice-float-seam
     title: Γ 形章首切图：整宽横幅 + 左浮动立柱的接缝
     fixture: "anonymous-gamma-slice-script（生成脚本留在本地书级目录，见书级制作说明）"
+  - id: hidden-footnotes-container
+    title: 章末注释容器整组 display:none 时的 Kindle 转换与弹注
+    fixture: "anonymous-hidden-footnotes.epub（书级私有，见书级制作说明）"
 
 retired_cases:
   - id: 03b-poster-fullbleed

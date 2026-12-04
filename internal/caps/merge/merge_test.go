@@ -181,7 +181,8 @@ func endsWithAny(s, suf string) bool { return stringsHasSuffix(s, suf) }
 // 合法，不比较具体值。
 var modifiedTSRe = regexp.MustCompile(`<meta property="dcterms:modified">[0-9]{4}-[0-9]{2}-[0-9]{2}T[0-9]{2}:[0-9]{2}:[0-9]{2}Z</meta>`)
 
-func strPtr(s string) *string { return &s }
+//go:fix inline
+func strPtr(s string) *string { return new(s) }
 
 // assertOperationFacts 锁定 merge 的正式 facts 键（旧 OperationReport 的全部
 // 信息：operation / opf / inputs / output / mergedItems / renamedResources /
@@ -230,7 +231,7 @@ func TestMergeFacts(t *testing.T) {
 	defer b.Close()
 	res, err := Run(context.Background(), b, Params{
 		Inputs: []string{first, second},
-		Title:  strPtr("合集"),
+		Title:  new("合集"),
 		Output: out,
 	})
 	if err != nil {
@@ -282,7 +283,7 @@ func TestMergeRewritesConflictingResourceReferences(t *testing.T) {
 	defer b.Close()
 	res, err := Run(context.Background(), b, Params{
 		Inputs: []string{first, second},
-		Title:  strPtr("合集"),
+		Title:  new("合集"),
 		Output: out,
 	})
 	if err != nil {

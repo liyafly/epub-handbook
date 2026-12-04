@@ -545,12 +545,7 @@ func manifestCSSHrefs(t *testing.T, opfData []byte) []string {
 }
 
 func contains(values []string, want string) bool {
-	for _, value := range values {
-		if value == want {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(values, want)
 }
 
 // TestSanitizeCSSUnits 覆盖安全的三个子变换与只读 shape 诊断。

@@ -115,7 +115,7 @@ func TestNoLegacyExecutionSurface(t *testing.T) {
 	if err != nil {
 		t.Fatalf("读取基线失败: %v", err)
 	}
-	for _, line := range strings.Split(string(raw), "\n") {
+	for line := range strings.SplitSeq(string(raw), "\n") {
 		if line = strings.TrimSpace(line); line != "" && !strings.HasPrefix(line, "#") {
 			baseline[line] = true
 		}

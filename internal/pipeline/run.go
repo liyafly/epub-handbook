@@ -272,9 +272,7 @@ func run(ctx context.Context, opts Options, sessionBook, stageInput *book.Book) 
 	// 用户参数伪造 pipeline 的输入、输出或事务模式。
 	userArgs := maps.Clone(opts.Args)
 	runArgs := make(Args, len(opts.Args)+4)
-	for k, v := range opts.Args {
-		runArgs[k] = v
-	}
+	maps.Copy(runArgs, opts.Args)
 	runArgs["input"] = opts.InputPath
 	runArgs["output"] = opts.OutputPath
 	runArgs["dry_run"] = strconv.FormatBool(opts.DryRun)
@@ -402,8 +400,7 @@ func run(ctx context.Context, opts Options, sessionBook, stageInput *book.Book) 
 				err = b.ReadError()
 			}
 			if err != nil {
-				var usageErr *UsageError
-				if errors.As(err, &usageErr) {
+				if _, ok := errors.AsType[*UsageError](err); ok {
 					// KEY=VALUE 参数非法：用法错误（退出码 3），不是
 					// capability.run-failed（退出码 1）。
 					return Outcome{Envelope: usageEnvelope(opts.CapabilityID, err), ExitCode: ExitUsage}, err
@@ -678,15 +675,16 @@ func nextCommands(contract Contract, opts Options, userArgs Args, needsWrite boo
 		if !needsWrite {
 			return nil
 		}
-		command := "epub run " + id + " --input " + report.ShellQuote(fallbackPath(opts.InputPath, "input.epub"))
+		var command strings.Builder
+		command.WriteString("epub run " + id + " --input " + report.ShellQuote(fallbackPath(opts.InputPath, "input.epub")))
 		if contract.Execution.Output != ExecOutputMulti {
 			outputPath := opts.OutputPath
 			if outputPath == "" {
 				outputPath = defaultOutputPath(opts.InputPath, id)
 			}
-			command += " --output " + report.ShellQuote(outputPath)
+			command.WriteString(" --output " + report.ShellQuote(outputPath))
 		}
-		command += " --json"
+		command.WriteString(" --json")
 		args := maps.Clone(userArgs)
 		if args == nil {
 			args = Args{}
@@ -698,9 +696,9 @@ func nextCommands(contract Contract, opts Options, userArgs Args, needsWrite boo
 			if key == "input" || key == "output" || key == "dry_run" {
 				continue
 			}
-			command += " " + report.ShellQuote(key+"="+args[key])
+			command.WriteString(" " + report.ShellQuote(key+"="+args[key]))
 		}
-		return []string{command}
+		return []string{command.String()}
 	}
 	return nil
 }

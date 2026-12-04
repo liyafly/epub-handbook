@@ -283,7 +283,7 @@ func init() {
 	register("epub.package.merge", func(ctx context.Context, b *book.Book, args Args, up Upstream) (report.Result, error) {
 		inputs := []string{b.InputPath()}
 		if extra := args.Get("extra_inputs"); extra != "" {
-			for _, p := range strings.Split(extra, ",") {
+			for p := range strings.SplitSeq(extra, ",") {
 				if p = strings.TrimSpace(p); p != "" {
 					inputs = append(inputs, p)
 				}
@@ -300,7 +300,7 @@ func init() {
 	})
 	register("epub.package.split", func(ctx context.Context, b *book.Book, args Args, up Upstream) (report.Result, error) {
 		var points []int
-		for _, f := range strings.Split(args.Get("split_points"), ",") {
+		for f := range strings.SplitSeq(args.Get("split_points"), ",") {
 			if f = strings.TrimSpace(f); f != "" {
 				n, err := strconv.Atoi(f)
 				if err != nil {

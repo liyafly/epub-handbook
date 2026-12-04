@@ -396,8 +396,8 @@ func opfElementPrefix(source []byte, node *opfscan.SpanNode) (string, error) {
 	if name == "" {
 		return "", fmt.Errorf("element has no safe raw QName")
 	}
-	if colon := strings.IndexByte(name, ':'); colon >= 0 {
-		return name[:colon], nil
+	if before, _, ok := strings.Cut(name, ":"); ok {
+		return before, nil
 	}
 	return "", nil
 }
@@ -455,8 +455,8 @@ func expandOPFSelfClosingParent(snapshot *opfEditSnapshot, parent *xmlElem, span
 
 func rawOPFPrefix(source []byte, span *opfscan.SpanNode) string {
 	name := rawOPFElementName(source, span)
-	if colon := strings.IndexByte(name, ':'); colon >= 0 {
-		return name[:colon]
+	if before, _, ok := strings.Cut(name, ":"); ok {
+		return before
 	}
 	return ""
 }

@@ -306,8 +306,7 @@ func scanPhase(ctx context.Context, b *book.Book, p Params) ([]editset.Edit, [][
 
 	edits, files, err := buildEdits(ctx, b, opfPath, opfData, tree, plans, p.Narrator)
 	if err != nil {
-		var f *editFailure
-		if errors.As(err, &f) {
+		if f, ok := errors.AsType[*editFailure](err); ok {
 			return nil, nil, facts, append(findings, errFinding("edit-failed", "cannot place edits safely", f.msg, f.loc)), nil
 		}
 		return nil, nil, nil, nil, err

@@ -289,7 +289,7 @@ func TestAnthologyRefinement(t *testing.T) {
 	writeFixtureEpub(t, source, aliteFixture())
 
 	goOut := filepath.Join(dir, "go-refined.epub")
-	res := runGoRefinement(t, source, goOut, intPtr(2))
+	res := runGoRefinement(t, source, goOut, new(2))
 	if res.Status != report.StatusComplete || len(res.Findings) != 0 {
 		t.Fatalf("status=%s findings=%v", res.Status, res.Findings)
 	}
@@ -331,7 +331,7 @@ func TestAnthologyRefinement(t *testing.T) {
 
 	// 二次运行：CSS 已存在且字节相同 → 不重复写；manifest href 已存在 → 不追加。
 	goSecond := filepath.Join(dir, "go-second.epub")
-	second := runGoRefinement(t, goOut, goSecond, intPtr(2))
+	second := runGoRefinement(t, goOut, goSecond, new(2))
 	wantFacts["stylesheetsAdded"] = 0
 	assertFacts(t, second.Facts, wantFacts)
 	secondEntries := readZipEntries(t, goSecond)
@@ -357,7 +357,7 @@ func TestExpectVolumesMismatch(t *testing.T) {
 		t.Fatal(err)
 	}
 	defer b.Close()
-	_, goErr := Run(context.Background(), b, Params{ExpectVolumes: intPtr(3)})
+	_, goErr := Run(context.Background(), b, Params{ExpectVolumes: new(3)})
 	if goErr == nil || !strings.Contains(goErr.Error(), "expected 3 volume poster pages, found 2") {
 		t.Fatalf("应报卷数错误，实际: %v", goErr)
 	}
@@ -407,4 +407,5 @@ func assertFacts(t *testing.T, got map[string]any, want map[string]any) {
 	}
 }
 
-func intPtr(n int) *int { return &n }
+//go:fix inline
+func intPtr(n int) *int { return new(n) }

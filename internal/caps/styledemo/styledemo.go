@@ -30,6 +30,7 @@ import (
 	"io/fs"
 	"os"
 	"regexp"
+	"slices"
 	"sort"
 	"strconv"
 	"strings"
@@ -153,7 +154,7 @@ func selectorBlocks(css, selector string) []string {
 	var blocks []string
 	for _, m := range reCSSRule.FindAllStringSubmatch(css, -1) {
 		selectors, body := m[1], m[2]
-		for _, part := range strings.Split(selectors, ",") {
+		for part := range strings.SplitSeq(selectors, ",") {
 			if strings.TrimSpace(part) == selector {
 				blocks = append(blocks, body)
 				break
@@ -192,7 +193,7 @@ func hasDirectBodyFontFamily(css string) bool {
 		if !reFontFamilyColon.MatchString(body) {
 			continue
 		}
-		for _, selector := range strings.Split(selectors, ",") {
+		for selector := range strings.SplitSeq(selectors, ",") {
 			parts := strings.Split(strings.TrimSpace(selector), ";")
 			last := strings.TrimSpace(parts[len(parts)-1])
 			if strings.ToLower(last) == "body" {
@@ -620,13 +621,7 @@ func validateSource(src diskSource, errs *[]string) error {
 		selectorBlocks(mediaCSS, ".math-data-table td")...),
 		selectorBlocks(mediaCSS, ".math-data-table math")...)
 	mathBlocks := selectorBlocks(mediaCSS, ".math-data-table math")
-	anyEmFontSize := false
-	for _, block := range mathBlocks {
-		if reFontSizeEm.MatchString(block) {
-			anyEmFontSize = true
-			break
-		}
-	}
+	anyEmFontSize := slices.ContainsFunc(mathBlocks, reFontSizeEm.MatchString)
 	require(anyEmFontSize,
 		"media.css must give .math-data-table math a scoped relative em font-size candidate")
 	dataTableCSS := strings.Join(dataTableBlocks, "\n")
@@ -931,7 +926,7 @@ func validateEpubZip(arch *zipfs.Archive, errs *[]string) error {
 // tokenSetOf 对齐 split_props：按空白分词。
 func tokenSetOf(s string) map[string]bool {
 	out := map[string]bool{}
-	for _, tok := range strings.Fields(s) {
+	for tok := range strings.FieldsSeq(s) {
 		out[tok] = true
 	}
 	return out

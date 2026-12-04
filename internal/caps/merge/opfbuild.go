@@ -8,6 +8,7 @@
 package merge
 
 import (
+	"slices"
 	"strings"
 	"time"
 
@@ -108,10 +109,5 @@ func buildOPF(title string, meta *metaExtract, items []manifestTuple, spine []sp
 }
 
 func hasToken(value, token string) bool {
-	for _, p := range pypath.SplitProps(value) {
-		if p == token {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(pypath.SplitProps(value), token)
 }

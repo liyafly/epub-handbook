@@ -127,7 +127,7 @@ func validateParameter(spec report.Parameter, value string) error {
 	case "integer":
 		return checkInt(value)
 	case "integer-list":
-		for _, part := range strings.Split(value, ",") {
+		for part := range strings.SplitSeq(value, ",") {
 			if err := checkInt(strings.TrimSpace(part)); err != nil {
 				return err
 			}
@@ -138,10 +138,8 @@ func validateParameter(spec report.Parameter, value string) error {
 		if err := json.Unmarshal([]byte(value), &values); err != nil || len(values) == 0 {
 			return fmt.Errorf("must be a nonempty JSON string array")
 		}
-		for _, v := range values {
-			if v == "" {
-				return fmt.Errorf("array entries must not be empty")
-			}
+		if slices.Contains(values, "") {
+			return fmt.Errorf("array entries must not be empty")
 		}
 		return nil
 	default:

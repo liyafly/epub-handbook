@@ -10,6 +10,7 @@ import (
 	"encoding/xml"
 	"fmt"
 	"io"
+	"slices"
 	"sort"
 	"strings"
 
@@ -344,10 +345,8 @@ func validateStandardGroup(fp string, groups, stray, noterefs []*element, target
 // insideAny 判断 el 是否位于 containers 中某个元素之内。
 func insideAny(el *element, containers []*element) bool {
 	for p := el.parent; p != nil; p = p.parent {
-		for _, c := range containers {
-			if p == c {
-				return true
-			}
+		if slices.Contains(containers, p) {
+			return true
 		}
 	}
 	return false
@@ -553,7 +552,7 @@ func (t tokenSet) contains(v string) bool { return t[v] }
 
 func tokenSetOf(s string) tokenSet {
 	out := tokenSet{}
-	for _, tok := range strings.Fields(s) {
+	for tok := range strings.FieldsSeq(s) {
 		out[tok] = true
 	}
 	return out

@@ -123,7 +123,7 @@ func writeMediaOverlayFixture(t *testing.T) (input, audioDir, timingsDir string)
 		at := 1.0
 		for _, s := range spoken {
 			for _, sent := range strings.SplitAfter(s, ". ") {
-				for _, wd := range strings.Fields(sent) {
+				for wd := range strings.FieldsSeq(sent) {
 					words = append(words, []any{wd, at, at + 0.4})
 					at += 0.5
 				}

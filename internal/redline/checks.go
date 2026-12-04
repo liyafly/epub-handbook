@@ -4,6 +4,7 @@ import (
 	"errors"
 	"fmt"
 	"path"
+	"slices"
 	"sort"
 	"strings"
 
@@ -30,12 +31,7 @@ func xhtmlNames(s State) []string {
 }
 
 func hasDRM(s State) bool {
-	for _, name := range s.Names() {
-		if name == "META-INF/encryption.xml" {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(s.Names(), "META-INF/encryption.xml")
 }
 
 // opfFor 解析状态的 OPF。缺 container / rootfile 不解析时返回 Python 同款错误。
@@ -495,12 +491,7 @@ func hasFontExt(p string) bool {
 // ---- 小工具 ----
 
 func stateHas(s State, name string) bool {
-	for _, n := range s.Names() {
-		if n == name {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(s.Names(), name)
 }
 
 func equalStrings(a, b []string) bool {

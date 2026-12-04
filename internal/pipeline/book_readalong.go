@@ -579,7 +579,7 @@ func readAlongVariantHint(layout bookLayout) string {
 func whisperVersion(ctx context.Context, bin string) string {
 	res, err := extern.Run(ctx, "", []string{bin, "--version"})
 	if err == nil {
-		for _, line := range strings.Split(string(res.Stdout)+"\n"+string(res.Stderr), "\n") {
+		for line := range strings.SplitSeq(string(res.Stdout)+"\n"+string(res.Stderr), "\n") {
 			if _, v, ok := strings.Cut(line, "version:"); ok && strings.TrimSpace(v) != "" {
 				return strings.TrimSpace(v)
 			}

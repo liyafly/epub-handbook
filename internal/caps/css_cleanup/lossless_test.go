@@ -46,7 +46,6 @@ func TestSanitizeCSSParseErrorProducesNoEdits(t *testing.T) {
 		[]byte{'p', '{', 'x', ':', 0xff, '}'},
 	}
 	for _, data := range tests {
-		data := data
 		t.Run(string(data), func(t *testing.T) {
 			edits, rewrites, err := sanitizeCSSData("broken.css", data)
 			if err == nil || len(edits) != 0 || rewrites != 0 {

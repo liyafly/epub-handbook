@@ -13,6 +13,7 @@ package pypath
 import (
 	"fmt"
 	"path"
+	"slices"
 	"strings"
 )
 
@@ -40,7 +41,7 @@ func URLSplit(raw string) URLParts {
 	}
 	if i := strings.IndexByte(rest, ':'); i > 0 && isASCIILetter(rest[0]) {
 		valid := true
-		for k := 0; k < i; k++ {
+		for k := range i {
 			c := rest[k]
 			if !isASCIILetter(c) && !(c >= '0' && c <= '9') && c != '+' && c != '-' && c != '.' {
 				valid = false
@@ -254,7 +255,7 @@ func SplitProps(value string) []string {
 		return nil
 	}
 	var out []string
-	for _, part := range strings.Fields(value) {
+	for part := range strings.FieldsSeq(value) {
 		if part != "" {
 			out = append(out, part)
 		}
@@ -264,12 +265,7 @@ func SplitProps(value string) []string {
 
 // HasNavProp 对齐 "nav" in split_props(value)。
 func HasNavProp(props string) bool {
-	for _, p := range SplitProps(props) {
-		if p == "nav" {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(SplitProps(props), "nav")
 }
 
 // propText 复刻 core.prop_text（保序去重）。

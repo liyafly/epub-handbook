@@ -271,7 +271,7 @@ func validateWithParser(data []byte) (err error) {
 	input := parseinput.NewInputBytes(bytes.Clone(data))
 	p := parsercss.NewParser(input, false)
 	limit := len(data)*8 + 1024
-	for n := 0; n < limit; n++ {
+	for range limit {
 		grammar, _, _ := p.Next()
 		if grammar != parsercss.ErrorGrammar {
 			continue
@@ -318,7 +318,7 @@ func Comments(text string) []CommentSpan {
 			break
 		}
 		i += 2
-		out = append(out, CommentSpan{Span: Span{Start: start, End: i}, Text: text[start:i]})
+		out = append(out, CommentSpan{Start: start, End: i, Text: text[start:i]})
 	}
 	return out
 }

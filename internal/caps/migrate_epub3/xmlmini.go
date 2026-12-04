@@ -8,6 +8,7 @@
 package migrateepub3
 
 import (
+	"slices"
 	"strconv"
 	"strings"
 	"unicode"
@@ -202,8 +203,8 @@ type xmlParser struct {
 func (p *xmlParser) hasPrefix(s string) bool { return strings.HasPrefix(p.src[p.pos:], s) }
 
 func (p *xmlParser) lookupPrefix(prefix string) (string, bool) {
-	for i := len(p.scopes) - 1; i >= 0; i-- {
-		if uri, ok := p.scopes[i].bindings[prefix]; ok {
+	for _, v := range slices.Backward(p.scopes) {
+		if uri, ok := v.bindings[prefix]; ok {
 			return uri, true
 		}
 	}
@@ -211,9 +212,9 @@ func (p *xmlParser) lookupPrefix(prefix string) (string, bool) {
 }
 
 func (p *xmlParser) lookupDefault() (string, bool) {
-	for i := len(p.scopes) - 1; i >= 0; i-- {
-		if p.scopes[i].hasDefault {
-			return p.scopes[i].defaultURI, true
+	for _, v := range slices.Backward(p.scopes) {
+		if v.hasDefault {
+			return v.defaultURI, true
 		}
 	}
 	return "", false
@@ -356,8 +357,8 @@ func (p *xmlParser) parseNCName() (string, error) {
 }
 
 func (p *xmlParser) resolveRawName(raw string, scope *nsScope, isAttr bool) (string, string, error) {
-	if i := strings.IndexByte(raw, ':'); i >= 0 {
-		prefix, local := raw[:i], raw[i+1:]
+	if before, after, ok := strings.Cut(raw, ":"); ok {
+		prefix, local := before, after
 		switch prefix {
 		case "xml":
 			return xmlNamespaceURI, local, nil

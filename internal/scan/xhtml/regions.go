@@ -59,7 +59,7 @@ func ScanRegions(text string) ([]Region, int) {
 	textStart := 0
 	appendText := func(start, end int) {
 		if start < end {
-			regions = append(regions, Region{Kind: RegionText, Span: Span{Start: start, End: end}})
+			regions = append(regions, Region{Kind: RegionText, Start: start, End: end})
 		}
 	}
 	for i < len(text) {
@@ -96,7 +96,7 @@ func ScanRegions(text string) ([]Region, int) {
 			}
 			piEnd := lt + 2 + end + 2
 			if isXMLStylesheetPI(rest) {
-				regions = append(regions, Region{Kind: RegionStylesheetPI, Span: Span{Start: lt, End: piEnd}})
+				regions = append(regions, Region{Kind: RegionStylesheetPI, Start: lt, End: piEnd})
 			}
 			i = piEnd
 			textStart = i
@@ -114,7 +114,7 @@ func ScanRegions(text string) ([]Region, int) {
 			if end < 0 {
 				return regions, lt
 			}
-			regions = append(regions, Region{Kind: RegionTag, Span: Span{Start: lt, End: end + 1}})
+			regions = append(regions, Region{Kind: RegionTag, Start: lt, End: end + 1})
 			i = end + 1
 			textStart = i
 			if rest[1] == '/' || text[end-1] == '/' {
@@ -132,7 +132,7 @@ func ScanRegions(text string) ([]Region, int) {
 					return regions, i
 				}
 				if close > i {
-					regions = append(regions, Region{Kind: RegionStyle, Span: Span{Start: i, End: close}})
+					regions = append(regions, Region{Kind: RegionStyle, Start: i, End: close})
 				}
 				i = close
 				textStart = i

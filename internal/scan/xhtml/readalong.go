@@ -4,6 +4,7 @@ import (
 	"fmt"
 	"html"
 	"regexp"
+	"slices"
 	"strings"
 )
 
@@ -105,10 +106,10 @@ func PlanReadAlong(doc, idPrefix string, paragraphs bool) (ReadAlongPlan, error)
 		name, _, closing := TagParts(tag)
 		name = strings.ToLower(localOf(name))
 		if closing {
-			for j := len(stack) - 1; j >= 0; j-- {
-				if stack[j].name == name {
-					if name == "figure" && stack[j].noteRef != "" && !insideSkipBelow(stack, j) {
-						seg, err := figureSegment(doc, regions, ids, stack[j], newID, &plan)
+			for j, s := range slices.Backward(stack) {
+				if s.name == name {
+					if name == "figure" && s.noteRef != "" && !insideSkipBelow(stack, j) {
+						seg, err := figureSegment(doc, regions, ids, s, newID, &plan)
 						if err != nil {
 							return ReadAlongPlan{}, err
 						}
@@ -177,7 +178,7 @@ func PlanReadAlong(doc, idPrefix string, paragraphs bool) (ReadAlongPlan, error)
 }
 
 func insideSkipBelow(stack []openElem, j int) bool {
-	for k := 0; k < j; k++ {
+	for k := range j {
 		if stack[k].skip {
 			return true
 		}
@@ -378,7 +379,7 @@ func attrValue(attrs []Attr, name string) string {
 }
 
 func containsAny(tokens string, want ...string) bool {
-	for _, t := range strings.Fields(tokens) {
+	for t := range strings.FieldsSeq(tokens) {
 		for _, w := range want {
 			if strings.EqualFold(t, w) || strings.EqualFold(strings.TrimPrefix(t, "doc-"), w) {
 				return true

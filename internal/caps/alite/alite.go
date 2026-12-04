@@ -10,6 +10,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"strings"
 	"unicode"
 
@@ -276,10 +277,8 @@ func classTokens(attrs string) []string {
 // class="joined"（统一双引号）；无匹配则尾部追加。
 func addClassToAttrs(attrs, className string) (string, bool) {
 	classes := classTokens(attrs)
-	for _, c := range classes {
-		if c == className {
-			return attrs, false
-		}
+	if slices.Contains(classes, className) {
+		return attrs, false
 	}
 	classes = append(classes, className)
 	joined := strings.Join(classes, " ")
@@ -338,12 +337,7 @@ func addClassToTag(value, tag, className, requiredClass string) (string, []strin
 }
 
 func containsToken(tokens []string, want string) bool {
-	for _, t := range tokens {
-		if t == want {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(tokens, want)
 }
 
 // visibleText 对齐 visible_text：去注释/标签 → 实体解码 → 去全部空白。

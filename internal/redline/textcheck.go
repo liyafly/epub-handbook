@@ -54,7 +54,7 @@ func isNoteControl(name string, attrs []xml.Attr) bool {
 	}
 	for _, a := range attrs {
 		if a.Name.Local == "type" {
-			for _, token := range strings.Fields(a.Value) {
+			for token := range strings.FieldsSeq(a.Value) {
 				if controlTextEpubTypes[token] {
 					return true
 				}

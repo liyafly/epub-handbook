@@ -238,7 +238,7 @@ func (i *inspector) checkCSSRules(path string, data []byte, rules []cssscan.Rule
 			case "transform", "-webkit-transform":
 				rotate = rotate || strings.Contains(value, "rotate")
 			case "text-decoration":
-				for _, token := range strings.Fields(value) {
+				for token := range strings.FieldsSeq(value) {
 					if token == "wavy" || token == "dotted" || token == "dashed" || token == "double" {
 						styledUnderline = true
 					}
@@ -365,11 +365,11 @@ func atRulePrelude(data []byte, rule cssscan.Rule) string {
 		return ""
 	}
 	span := data[rule.Span.Start:rule.Span.End]
-	brace := bytes.IndexByte(span, '{')
-	if brace < 0 {
+	before, _, ok := bytes.Cut(span, []byte{'{'})
+	if !ok {
 		return ""
 	}
-	return string(span[:brace])
+	return string(before)
 }
 
 func firstWord(value string) string {
@@ -381,7 +381,7 @@ func firstWord(value string) string {
 }
 
 func hasDirectImgSelector(selector string) bool {
-	for _, part := range strings.Split(cssscan.StripComments(selector), ",") {
+	for part := range strings.SplitSeq(cssscan.StripComments(selector), ",") {
 		if directImgSelectorRE.MatchString(strings.ToLower(strings.TrimSpace(part))) {
 			return true
 		}

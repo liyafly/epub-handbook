@@ -111,8 +111,7 @@ func TestUsageErrorUnwrapsToCause(t *testing.T) {
 	cause := errors.New("bad flag")
 	wrapped := error(&UsageError{Err: cause})
 
-	var ue *UsageError
-	if !errors.As(wrapped, &ue) {
+	if _, ok := errors.AsType[*UsageError](wrapped); !ok {
 		t.Fatalf("errors.As 未识别 *UsageError")
 	}
 	if !errors.Is(wrapped, cause) {

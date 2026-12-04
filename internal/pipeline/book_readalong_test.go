@@ -33,7 +33,7 @@ func fakeWhisperJSON(text string) string {
 	}
 	toks := []tok{{Text: "[_BEG_]"}}
 	at := 100
-	for _, w := range strings.Fields(text) {
+	for w := range strings.FieldsSeq(text) {
 		t := tok{Text: " " + w}
 		t.Offsets.From, t.Offsets.To = at, at+80
 		toks = append(toks, t)

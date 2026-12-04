@@ -29,6 +29,7 @@ import (
 	"context"
 	"errors"
 	"fmt"
+	"slices"
 	"sort"
 	"strings"
 	"time"
@@ -396,7 +397,7 @@ func cssBodyFontLocked(css string) bool {
 		if !fontFamilyDeclRe.MatchString(declarations) {
 			continue
 		}
-		for _, selector := range strings.Split(selectors, ",") {
+		for selector := range strings.SplitSeq(selectors, ",") {
 			parts := strings.Split(pyStrip(selector), ";")
 			last := pyStrip(parts[len(parts)-1])
 			if strings.ToLower(last) == "body" {
@@ -753,13 +754,7 @@ func removeProps(e *xmlElem, props ...string) bool {
 	current := pySplitWS(e.attrOr("properties", ""))
 	updated := make([]string, 0, len(current))
 	for _, p := range current {
-		drop := false
-		for _, rm := range props {
-			if p == rm {
-				drop = true
-				break
-			}
-		}
+		drop := slices.Contains(props, p)
 		if !drop {
 			updated = append(updated, p)
 		}
@@ -948,9 +943,9 @@ func hrefWithFragment(base, href string) string {
 	clean := href
 	fragment := ""
 	sep := false
-	if i := strings.IndexByte(href, '#'); i >= 0 {
-		clean = href[:i]
-		fragment = href[i+1:]
+	if before, after, ok := strings.Cut(href, "#"); ok {
+		clean = before
+		fragment = after
 		sep = true
 	}
 	p := ""
@@ -1125,12 +1120,7 @@ func buildNavXHTML(root *xmlElem, entries []navEntry) []byte {
 
 // containsString 是小工具，避免为只读检查引入 slices 依赖噪音。
 func containsString(list []string, s string) bool {
-	for _, v := range list {
-		if v == s {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(list, s)
 }
 
 func stringSliceEqual(a, b []string) bool {

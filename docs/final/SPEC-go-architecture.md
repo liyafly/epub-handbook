@@ -28,7 +28,7 @@
 §9 是**理由**，给人看的，你可以跳过。
 
 改 Go 代码看 §1–§6；改 SKILL.md 或文档看 §8。
-Go 代码的版本化风格与 API 选择另见 [`SPEC-go-modern-guidelines.md`](SPEC-go-modern-guidelines.md)；动手前须按该文档 §2 读取 `go.mod` 和完整适用规则，但它服从本 SPEC 的架构、EPUB safety、wire schema 与 lossless 约束。
+Go 代码的版本化风格与 API 选择另见 [`SPEC-go-modern-guidelines.md`](SPEC-go-modern-guidelines.md)（机器部分由 `go fix` 门禁执行），它服从本 SPEC 的架构、EPUB safety、wire schema 与 lossless 约束。
 
 ---
 

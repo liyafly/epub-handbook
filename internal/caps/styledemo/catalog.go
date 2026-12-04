@@ -119,7 +119,7 @@ func scanScenes(ctx context.Context, read func(string) ([]byte, error), query st
 				scene.Title = strings.TrimSpace(node.IterText())
 			}
 			class, _ := node.AttrByLocal("", "class")
-			for _, token := range strings.Fields(class) {
+			for token := range strings.FieldsSeq(class) {
 				if !slices.Contains(scene.Classes, token) {
 					scene.Classes = append(scene.Classes, token)
 				}

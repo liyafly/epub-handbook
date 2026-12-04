@@ -30,7 +30,7 @@ func TestMergeExposesRenamesAsPathMapFact(t *testing.T) {
 	defer b.Close()
 	res, err := Run(context.Background(), b, Params{
 		Inputs: []string{first, second},
-		Title:  strPtr("合集"),
+		Title:  new("合集"),
 		Output: out,
 	})
 	if err != nil {

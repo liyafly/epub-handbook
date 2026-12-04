@@ -15,6 +15,7 @@ import (
 	"errors"
 	"fmt"
 	"os"
+	"slices"
 	"sort"
 	"strings"
 
@@ -557,12 +558,7 @@ func hasSuffixAny(s string, suffixes ...string) bool {
 }
 
 func containsStr(list []string, v string) bool {
-	for _, x := range list {
-		if x == v {
-			return true
-		}
-	}
-	return false
+	return slices.Contains(list, v)
 }
 
 func nilIfEmpty(m map[string]string) map[string]string {

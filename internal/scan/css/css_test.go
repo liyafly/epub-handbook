@@ -122,7 +122,6 @@ func TestParseRejectsMalformedInput(t *testing.T) {
 		[]byte("a { content: \"line\nbreak\"; }"),
 	}
 	for _, data := range tests {
-		data := data
 		t.Run(string(data), func(t *testing.T) {
 			if sheet, err := Parse(data); err == nil || sheet != nil {
 				t.Fatalf("Parse accepted malformed source: sheet=%+v err=%v", sheet, err)

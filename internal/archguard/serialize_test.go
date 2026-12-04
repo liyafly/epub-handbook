@@ -1,6 +1,7 @@
 package archguard
 
 import (
+	"slices"
 	"strings"
 	"testing"
 )
@@ -48,14 +49,11 @@ func TestNoWholeDocSerializer(t *testing.T) {
 			}
 
 			// 返回整份文档字节 —— 比命名更硬的判据。
-			for _, r := range results(g, fn) {
-				if r == "[]byte" {
-					t.Errorf("%s: scan 包的导出函数 %s() 返回 []byte。\n"+
-						"  INV-2：禁止把文档字节整体交出去。需要表达改动，请返回 []editset.Edit。\n"+
-						"  （读取小片段请返回 string 或显式的区间类型。）",
-						g.pos(fn), name)
-					break
-				}
+			if slices.Contains(results(g, fn), "[]byte") {
+				t.Errorf("%s: scan 包的导出函数 %s() 返回 []byte。\n"+
+					"  INV-2：禁止把文档字节整体交出去。需要表达改动，请返回 []editset.Edit。\n"+
+					"  （读取小片段请返回 string 或显式的区间类型。）",
+					g.pos(fn), name)
 			}
 		}
 	}

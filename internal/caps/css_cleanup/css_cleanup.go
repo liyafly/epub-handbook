@@ -726,7 +726,7 @@ func fontFamilyEdits(path string, data []byte, sheet *css.Stylesheet, embeddedFa
 // referencesEmbeddedFamily 判断字体链里是否有任一段是书内 @font-face 字体。
 // 这些绑定属于书的字形，不能删。
 func referencesEmbeddedFamily(value string, embeddedFamilies map[string]bool) bool {
-	for _, family := range strings.Split(value, ",") {
+	for family := range strings.SplitSeq(value, ",") {
 		if embeddedFamilies[normalizedFontFamily(family)] {
 			return true
 		}

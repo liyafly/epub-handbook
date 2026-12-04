@@ -53,10 +53,7 @@ type cappedBuffer struct {
 func (w *cappedBuffer) Write(p []byte) (int, error) {
 	wasExceeded := w.Exceeded()
 	if remaining := w.limit - w.buf.Len(); remaining > 0 {
-		keep := len(p)
-		if keep > remaining {
-			keep = remaining
-		}
+		keep := min(len(p), remaining)
 		_, _ = w.buf.Write(p[:keep])
 	}
 	w.received += int64(len(p))

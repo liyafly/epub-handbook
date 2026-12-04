@@ -151,8 +151,7 @@ func TestRunSourceIntakeMaxFilesUsage(t *testing.T) {
 			if outcome.ExitCode != ExitUsage {
 				t.Errorf("max_files=%q exit=%d, want %d (usage)", v, outcome.ExitCode, ExitUsage)
 			}
-			var usageErr *UsageError
-			if !errors.As(err, &usageErr) {
+			if _, ok := errors.AsType[*UsageError](err); !ok {
 				t.Errorf("err = %T %v, want *UsageError", err, err)
 			}
 		})

@@ -184,7 +184,7 @@ func TestOpenAIYAMLShape(t *testing.T) {
 func parseSkillTable(text string) []string {
 	nameRe := regexp.MustCompile(skillNamePattern)
 	var names []string
-	for _, line := range strings.Split(text, "\n") {
+	for line := range strings.SplitSeq(text, "\n") {
 		if !strings.HasPrefix(line, "| `epub") {
 			continue
 		}
@@ -236,7 +236,7 @@ func footnoteClassTokens(text string) []string {
 
 	var tokens []string
 	for _, m := range attrRe.FindAllStringSubmatch(text, -1) {
-		for _, tok := range strings.Fields(m[1]) {
+		for tok := range strings.FieldsSeq(m[1]) {
 			if classRe.MatchString(tok) {
 				tokens = append(tokens, tok)
 			}

@@ -51,6 +51,21 @@ jobs:
       - name: go vet
         run: go vet ./...
 
+      - name: gofmt 与 go fix（现代 Go 写法的机器门禁）
+        # 取代 SPEC-go-modern-guidelines 的规则表：modernizer 有差异就红。
+        run: |
+          test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
+          diff=$(go fix -diff ./... 2>/dev/null)
+          [ -z "$diff" ] || { printf '%s\n' "$diff"; echo "::error::运行 go fix ./... 后提交"; exit 1; }
+
+      - name: git diff --check
+        run: |
+          if [ "${{ github.event_name }}" = pull_request ]; then
+            git diff --check "${{ github.event.pull_request.base.sha }}" HEAD
+          else
+            git diff --check HEAD~1 HEAD 2>/dev/null || git diff --check "$(git hash-object -t tree /dev/null)" HEAD
+          fi
+
       - name: 架构守卫
         run: go test ./internal/archguard/ -v
 

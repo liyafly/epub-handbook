@@ -48,8 +48,4 @@ epub redline --check all "before.epub" "after.epub"
 
 ## 维护规则
 
-- SKILL.md frontmatter 只含 `name` / `description`；固定四段为“何时用 / 调什么 / 返回怎么读 / 依据返回怎么判断”。
-- description 写触发条件、边界与真实能力；`agents/openai.yaml` 的三项字符串与之对应，默认提示包含 `$<skill-name>`。
-- 共同行为在本页与 `AGENTS.md` 维护，排版规则引用 SPEC/fixture；专项 skill 只留容易误判的决策与必要参数，不复制整份规则和返回 schema。
-- 命令必须在 contracts 中存在；不引入脚本、内部包或私有 provider 调用。单个样式样本放 demo，不为它新增 skill。
-- 修改后跑 `git diff --check`、`go test ./internal/docguard/`、`go test ./internal/archguard/ -v`，并用真实返回核对变动的命令示例。
+格式、命令存在性、无脚本由 CI 的文档与架构守卫检查。专项 skill 只留容易误判的决策与必要参数，排版规则引用 SPEC/fixture，不复制返回 schema；单个样式样本放 demo，不为它新增 skill。
