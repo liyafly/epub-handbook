@@ -89,6 +89,10 @@ manifest 中全部 XHTML / SVG / NCX（含 nav）的文本节点，`alt` / `titl
 
 母版里本来就没有的字符列在 `notInMaster`（警告，不算失败）：默认按全书字符算，所以英文字体没有中文也会列入。指定了字体的文字是否真的缺字，由 `coverage --fixed-role-check` 判断。
 
+### 缓存
+
+子集字体和上表中只看字体的检查（除 `independent-coverage` 外）按"源字体 SHA + 所需字符 + variation + 目标路径 + epub-font/fontTools 版本"缓存，字符集不变的重建不再重算；`independent-coverage` 每次都跑。默认放在系统用户缓存目录（macOS `~/Library/Caches/epub-font`），最多 64 条。`EPUB_FONT_CACHE=<目录>` 改位置，`EPUB_FONT_CACHE=off` 关闭。缓存坏了会自动重算。
+
 ## 全量校验：`epub-font check`
 
 独立于子集工具的"字符是否全量在字体里"检查（不 import `epubtext` / `fontops`；文本用 lxml 收集，字体直接读 cmap），

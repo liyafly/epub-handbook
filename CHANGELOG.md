@@ -15,6 +15,7 @@
 
 ### Changed
 
+- epub-font 缓存子集结果：字符集不变的重建跳过子集化和只看字体的检查。合成测试书（30 万字、24 MB 可变字体、带 Kindle 变体）重建中位数 17.3 秒 → 8.1 秒。`EPUB_FONT_CACHE` 可改位置或设 `off` 关闭。
 - 变体可写 `metadata`（书名、标识符等），打包后、检查之前改写，算作变体的源；`epub.metadata.edit` 改标识符时同步 NCX `dtb:uid`；导航审计新增 `ncx-uid-mismatch` error（对应 EPUBCheck NCX-001）。
 - `epub book build`：和现有成品逐字节相同的输出不再覆盖，修改时间不变，也不再往交付记录追加重复行（终端显示 `Unchanged`）。
 

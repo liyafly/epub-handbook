@@ -640,3 +640,68 @@ def test_real_variable_font_wrong_weight_is_caught():
     _, _, checks, _ = run_job(master, target, {"mode": "instance", "axes": {"wght": 400}}, text,
                               shapes_at={"wght": 420})
     assert not checks["outlines"]["ok"] and checks["outlines"]["areaDrift"] > 0.005
+
+
+# ---------- subset cache ----------
+
+def _normalized_report(report: dict) -> dict:
+    report = json.loads(json.dumps(report))
+    for section in ("input", "output", "config"):
+        report[section].pop("path")
+    return report
+
+
+def test_cache_hit_gives_identical_output_without_resubsetting(tmp_path, monkeypatch):
+    epub, config = write_inputs(tmp_path, GOOD_CONFIG)
+    code, cold = run_subset(epub, config, tmp_path / "cold.epub")
+    assert code == 0
+    assert len(list(Path(os.environ["EPUB_FONT_CACHE"]).glob("*.font"))) == 3
+
+    def boom(*args, **kwargs):
+        raise AssertionError("cache hit must not resubset")
+
+    monkeypatch.setattr(fontops, "make_subset", boom)
+    monkeypatch.setattr(fontops, "glyph_shapes", boom)
+    code, warm = run_subset(epub, config, tmp_path / "warm.epub")
+    assert code == 0
+    assert (tmp_path / "cold.epub").read_bytes() == (tmp_path / "warm.epub").read_bytes()
+    assert _normalized_report(cold) == _normalized_report(warm)
+
+
+def test_cache_misses_when_required_characters_change(tmp_path, monkeypatch):
+    epub, config = write_inputs(tmp_path, GOOD_CONFIG)
+    assert run_subset(epub, config, tmp_path / "a.epub")[0] == 0
+    changed = json.loads(json.dumps(GOOD_CONFIG))
+    changed["fonts"][2]["extraText"] = "字词"
+    (tmp_path / "two").mkdir()
+    epub2, config2 = write_inputs(tmp_path / "two", changed)
+    calls = 0
+    original = fontops.make_subset
+
+    def count(*args, **kwargs):
+        nonlocal calls
+        calls += 1
+        return original(*args, **kwargs)
+
+    monkeypatch.setattr(fontops, "make_subset", count)
+    code, report = run_subset(epub2, config2, tmp_path / "b.epub")
+    assert code == 0 and report["ok"]
+    assert calls == 1  # only kt.otf, whose extraText changed
+
+
+def test_corrupt_cache_entry_falls_back_to_a_fresh_subset(tmp_path):
+    epub, config = write_inputs(tmp_path, GOOD_CONFIG)
+    assert run_subset(epub, config, tmp_path / "a.epub")[0] == 0
+    for font in Path(os.environ["EPUB_FONT_CACHE"]).glob("*.font"):
+        font.write_bytes(b"not a font")
+    code, _ = run_subset(epub, config, tmp_path / "b.epub")
+    assert code == 0
+    assert (tmp_path / "a.epub").read_bytes() == (tmp_path / "b.epub").read_bytes()
+
+
+def test_cache_off_writes_nothing(tmp_path, monkeypatch):
+    cache = Path(os.environ["EPUB_FONT_CACHE"])
+    monkeypatch.setenv("EPUB_FONT_CACHE", "off")
+    epub, config = write_inputs(tmp_path, GOOD_CONFIG)
+    assert run_subset(epub, config, tmp_path / "a.epub")[0] == 0
+    assert not list(cache.glob("*"))

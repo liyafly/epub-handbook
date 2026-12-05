@@ -21,7 +21,7 @@ from pathlib import Path
 
 import fontTools
 
-from . import check, epubtext, font_usage, fontops
+from . import check, epubtext, font_usage, fontcache, fontops
 
 CONFIG_KEYS = {"version", "usage", "fonts"}
 FONT_KEYS = {"target", "variation", "extraText", "from", "sha256"}
@@ -169,18 +169,38 @@ def _process_job(job: dict, book: epubtext.BookText, usage: font_usage.FontUsage
     limits = fontops.axis_limits(source_facts, spec, source_font_label)
 
     required = usage.codepoints | {ord(ch) for ch in job.get("extraText", "")}
-    location = fontops.target_location(source_facts, spec, limits)
-    source_shapes = fontops.glyph_shapes(source_font, source_facts.cmap, sorted(required), location)
     flavor = fontops.FLAVOR_BY_EXT[fontops.target_extension(target)]
-    out_bytes, warnings = fontops.make_subset(source_font, required, spec, limits, flavor, target)
+    # Subset bytes and the font-only checks are a pure function of these inputs;
+    # checks that read the book's text harvest run below on every build.
+    cache_key = fontcache.key({
+        "provider": package_version("epub-font"),
+        "fontTools": fontTools.version,
+        "target": target,
+        "source": fontops.sha256(source_font_bytes),
+        "variation": job.get("variation"),
+        "required": fontcache.codepoints_digest(required),
+    })
+    cached = fontcache.load(cache_key)
+    if cached is not None:
+        out_bytes, meta = cached
+        warnings = list(meta["warnings"])
+        out_font = fontops.load_font(out_bytes, f"{target} (output)")
+        out = fontops.font_facts(out_font)
+        checks, not_in_master = meta["checks"], list(meta["notInMaster"])
+    else:
+        location = fontops.target_location(source_facts, spec, limits)
+        source_shapes = fontops.glyph_shapes(source_font, source_facts.cmap, sorted(required), location)
+        out_bytes, warnings = fontops.make_subset(source_font, required, spec, limits, flavor, target)
+        out_font = fontops.load_font(out_bytes, f"{target} (output)")
+        out = fontops.font_facts(out_font)
+        checks, not_in_master = fontops.verify(source_facts, out, required, spec, limits, target, out_font, source_shapes)
+        if all(check["ok"] for check in checks.values()):
+            fontcache.store(cache_key, out_bytes, {"warnings": warnings, "checks": checks, "notInMaster": not_in_master})
+        checks = json.loads(json.dumps(checks))  # same JSON types as a cache hit
     if deprecated_preserve:
         warnings.append(
             f"{target}: configuration key action is deprecated and ignored; remove it before epub-font {DEPRECATED_ACTION_REMOVAL_VERSION}"
         )
-
-    out_font = fontops.load_font(out_bytes, f"{target} (output)")
-    out = fontops.font_facts(out_font)
-    checks, not_in_master = fontops.verify(source_facts, out, required, spec, limits, target, out_font, source_shapes)
     checks["independent-coverage"] = _independent_coverage(usage.harvest, target, original_bytes, out_bytes)
     # 正文里真正出现的字与 CSS/配置/生成文本里保守加入的字分开统计，正文优先列出。
     body_missing = [cp for cp in not_in_master if chr(cp) in usage.harvest.chars]
