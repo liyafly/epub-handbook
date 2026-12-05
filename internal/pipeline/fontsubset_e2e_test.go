@@ -416,3 +416,30 @@ func writeFontSubsetEPUB(t *testing.T) string {
 	}
 	return path
 }
+
+// EPUB_FONT_BIN must reach the subset capability, not only inject/import: the
+// provider here is off PATH and named differently.
+func TestFontSubsetHonorsFontBin(t *testing.T) {
+	if runtime.GOOS == "windows" {
+		t.Skip("fake provider currently uses a POSIX shell")
+	}
+	testBinary, err := filepath.Abs(os.Args[0])
+	if err != nil {
+		t.Fatal(err)
+	}
+	provider := filepath.Join(t.TempDir(), "my-font-provider")
+	writeFontSubsetProvider(t, testBinary, provider)
+	t.Setenv("PATH", t.TempDir())
+	t.Setenv("EPUB_FONT_BIN", provider)
+	outcome, err := Run(t.Context(), Options{
+		CapabilityID: "epub.font.subset",
+		InputPath:    writeFontSubsetEPUB(t),
+		OutputPath:   filepath.Join(t.TempDir(), "candidate.epub"),
+	})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if outcome.ExitCode != ExitOK || outcome.Envelope.Status != report.StatusComplete {
+		t.Fatalf("status=%q exit=%d findings=%+v", outcome.Envelope.Status, outcome.ExitCode, outcome.Envelope.Findings)
+	}
+}

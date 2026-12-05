@@ -23,6 +23,8 @@ const CapabilityID = "epub.font.coverage.analyze"
 type Params struct {
 	// Profile 是检测档案：ideal-browser | kindle-pessimistic。
 	Profile string
+	// ToolPath 是 provider 可执行文件；空串表示 PATH 上的 epub-font。
+	ToolPath string
 }
 
 // detectorReport 是 detector 顶层 JSON 对象（键 → 值）。
@@ -75,11 +77,15 @@ func Run(ctx context.Context, b *book.Book, p Params) (report.Result, error) {
 	if _, err := os.Stat(input); err != nil {
 		return adapterFailure(&res, fmt.Sprintf("input EPUB does not exist: %s", input))
 	}
-	if err := extern.Require("epub-font"); err != nil {
+	tool := p.ToolPath
+	if tool == "" {
+		tool = "epub-font"
+	}
+	if err := extern.Require(tool); err != nil {
 		return adapterFailure(&res, "install the epub-font provider and retry")
 	}
 	run, runErr := extern.Run(ctx, "", []string{
-		"epub-font", "coverage", input,
+		tool, "coverage", input,
 		"--profile", p.Profile, "--json", "--quiet",
 	})
 	if runErr != nil {

@@ -151,7 +151,7 @@ type providerReportSummary struct {
 // Params contains the user-selected font master configuration.
 type Params struct {
 	FontConfig string
-	ToolPath   string // Test-only provider override.
+	ToolPath   string // Provider executable; empty means `epub-font` on PATH.
 }
 
 // Run subsets manifest fonts against the complete font masters available to

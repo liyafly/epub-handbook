@@ -8,6 +8,7 @@ import (
 	"errors"
 	"fmt"
 	"io/fs"
+	"os"
 	"sort"
 	"strconv"
 	"strings"
@@ -135,10 +136,10 @@ func init() {
 		if profile == "" {
 			profile = "kindle-pessimistic"
 		}
-		return fontcoverage.Run(ctx, b, fontcoverage.Params{Profile: profile})
+		return fontcoverage.Run(ctx, b, fontcoverage.Params{Profile: profile, ToolPath: os.Getenv("EPUB_FONT_BIN")})
 	})
 	register("epub.font.subset", func(ctx context.Context, b *book.Book, args Args, _ Upstream) (report.Result, error) {
-		return fontsubset.Run(ctx, b, fontsubset.Params{FontConfig: args.Get("font_config")})
+		return fontsubset.Run(ctx, b, fontsubset.Params{FontConfig: args.Get("font_config"), ToolPath: os.Getenv("EPUB_FONT_BIN")})
 	})
 	register("epub.kindle.compatibility.check", func(ctx context.Context, b *book.Book, args Args, up Upstream) (report.Result, error) {
 		return kindlecheck.Run(ctx, b, kindlecheck.Params{})
