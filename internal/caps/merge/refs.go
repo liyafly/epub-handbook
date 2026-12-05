@@ -4,7 +4,6 @@ package merge
 import (
 	"fmt"
 	"strings"
-	"unicode"
 	"unicode/utf8"
 
 	"github.com/liyafly/epub-handbook/internal/book/pypath"
@@ -70,15 +69,6 @@ func attrEscapeFor(quote byte, value string) string {
 	return attribEscape(value)
 }
 
-func hasAttrName(names []string, candidate string) bool {
-	for _, name := range names {
-		if strings.EqualFold(candidate, name) {
-			return true
-		}
-	}
-	return false
-}
-
 // rewriteCSSOnly 只做 CSS url()/@import 重写（不含 srcset / URI 属性），
 // 用于 <style> 元素内容与 style="…" 属性值——这两处都已经确定是 CSS 语义，
 // 不需要也不应该再跑属性名匹配。
@@ -124,96 +114,4 @@ type uriMatch struct {
 	prefix     string
 	quote      byte // 0 表示无引号
 	uri        string
-}
-
-// isWordRune 对齐 Python \w。
-func isWordRune(r rune) bool {
-	return r == '_' || unicode.IsLetter(r) || unicode.IsDigit(r)
-}
-
-// wordBoundary 对齐 Python \b。
-func wordBoundary(text string, i int) bool {
-	before := false
-	if i > 0 {
-		r, _ := utf8.DecodeLastRuneInString(text[:i])
-		before = isWordRune(r)
-	}
-	after := false
-	if i < len(text) {
-		r, _ := utf8.DecodeRuneInString(text[i:])
-		after = isWordRune(r)
-	}
-	return before != after
-}
-
-func skipPySpace(text string, i int) int {
-	for i < len(text) {
-		r, size := utf8.DecodeRuneInString(text[i:])
-		if !unicode.IsSpace(r) {
-			break
-		}
-		i += size
-	}
-	return i
-}
-
-// subNameQuoteURI 复刻 `\b(?:names)\s*=\s*(["'])(.*?)\1` 的 re.sub。
-func subNameQuoteURI(text string, names []string, repl func(prefix, quote, uri string) string) string {
-	var out strings.Builder
-	last := 0
-	for _, m := range findNameQuoteMatches(text, last, names) {
-		out.WriteString(text[last:m.start])
-		out.WriteString(repl(m.prefix, string(m.quote), m.uri))
-		last = m.end
-	}
-	out.WriteString(text[last:])
-	return out.String()
-}
-
-func findNameQuoteMatches(text string, from int, names []string) []uriMatch {
-	var out []uriMatch
-	i := from
-	for i < len(text) {
-		if wordBoundary(text, i) {
-			matched := false
-			for _, name := range names {
-				if i+len(name) > len(text) || !strings.EqualFold(text[i:i+len(name)], name) {
-					continue
-				}
-				j := skipPySpace(text, i+len(name))
-				if j >= len(text) || text[j] != '=' {
-					continue
-				}
-				j = skipPySpace(text, j+1)
-				if j >= len(text) || (text[j] != '"' && text[j] != '\'') {
-					continue
-				}
-				quote := text[j]
-				uriStart := j + 1
-				idx := strings.IndexByte(text[uriStart:], quote)
-				if idx < 0 {
-					continue
-				}
-				uriEnd := uriStart + idx
-				out = append(out, uriMatch{
-					start: i, end: uriEnd + 1,
-					prefix: text[i:j],
-					quote:  quote,
-					uri:    text[uriStart:uriEnd],
-				})
-				i = uriEnd + 1
-				matched = true
-				break
-			}
-			if matched {
-				continue
-			}
-		}
-		_, size := utf8.DecodeRuneInString(text[i:])
-		if size == 0 {
-			break
-		}
-		i += size
-	}
-	return out
 }

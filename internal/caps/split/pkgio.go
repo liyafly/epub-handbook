@@ -175,13 +175,6 @@ func contentSpinePaths(pkg *pkgInfo) []string {
 	return paths
 }
 
-// collectReferencedResources 复刻 split.collect_referenced_resources 的
-// BFS（栈式 pop；与 Python 的 set 语义一致，结果与遍历序无关）。
-func collectReferencedResources(names map[string]bool, read func(string) ([]byte, error), pkg *pkgInfo, contentPaths map[string]bool) map[string]bool {
-	resources, _ := collectReferencedResourcesContext(nil, names, read, pkg, contentPaths)
-	return resources
-}
-
 func collectReferencedResourcesContext(ctx context.Context, names map[string]bool, read func(string) ([]byte, error), pkg *pkgInfo, contentPaths map[string]bool) (map[string]bool, error) {
 	if read == nil {
 		return nil, fmt.Errorf("resource closure: nil reader")

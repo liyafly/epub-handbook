@@ -77,19 +77,6 @@ func (m *fileModel) get(name string) ([]byte, bool) {
 	return data, true
 }
 
-// set records a complete value only for a new entry. Existing entries must go
-// through patch, otherwise a later edit fold could accidentally emit a
-// Replace(0,len) whole-file rewrite.
-func (m *fileModel) set(name string, data []byte) {
-	m.exists[name] = true
-	m.cache[name] = data
-	if m.orig[name] {
-		m.whole[name] = true
-		return
-	}
-	m.generated[name] = data
-}
-
 // patch appends edits expressed against the current projected bytes. The
 // accumulated edit set remains anchored to the original entry bytes, so
 // callers can safely perform several independent scan passes without ever
@@ -215,15 +202,6 @@ func replacementCrossed(spans []struct{ start, end int64 }, e editset.Edit) bool
 		}
 	}
 	return false
-}
-
-// drop 复刻 files.pop(name, None)。
-func (m *fileModel) drop(name string) {
-	delete(m.exists, name)
-	delete(m.cache, name)
-	delete(m.generated, name)
-	delete(m.patches, name)
-	delete(m.whole, name)
 }
 
 // edits 把内存模型折叠为 editset：删除型（entry 级）、替换型与

@@ -799,11 +799,6 @@ func (a *Archive) WriteDirectory(ctx context.Context, outputDir string, outputs 
 	return nil
 }
 
-// WriteDir 是 WriteDirectory 的简短别名，供 book 层使用。
-func (a *Archive) WriteDir(ctx context.Context, outputDir string, outputs []DirectoryPlan) error {
-	return a.WriteDirectory(ctx, outputDir, outputs)
-}
-
 // ValidateOutputDirAbsent performs the read-only portion of the directory
 // transaction preflight. It deliberately does not create parent directories;
 // callers can use it for dry-run validation without any filesystem mutation.

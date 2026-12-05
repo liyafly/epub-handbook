@@ -705,11 +705,6 @@ func pyStrip(s string) string {
 	return strings.TrimFunc(s, pyIsSpace)
 }
 
-// pyStripLeft 复刻 str.lstrip()。
-func pyStripLeft(s string) string {
-	return strings.TrimLeftFunc(s, pyIsSpace)
-}
-
 // pySplitWS 复刻 str.split()（按 Unicode 空白切分、去空段）。
 func pySplitWS(s string) []string {
 	var out []string

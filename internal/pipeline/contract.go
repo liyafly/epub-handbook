@@ -95,11 +95,6 @@ func readRepositoryFile(root, name string) ([]byte, error) {
 	return fs.ReadFile(epubhandbook.EmbeddedFS(), filepath.ToSlash(name))
 }
 
-// ContractsDir 返回仓库内的契约目录。
-func ContractsDir(root string) string {
-	return filepath.Join(root, "contracts", "capabilities", "v1")
-}
-
 // LoadContract 读取单个契约。
 func LoadContract(root, id string) (*Contract, error) {
 	if !validID(id) {

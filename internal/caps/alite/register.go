@@ -4,10 +4,7 @@ package alite
 
 import (
 	"bytes"
-	"errors"
 	"fmt"
-	"os"
-	"path/filepath"
 	"regexp"
 	"strings"
 
@@ -294,24 +291,6 @@ func attribEscape(v string) string {
 // decodeUTF8Replace 对齐 decode("utf-8", errors="replace")。
 func decodeUTF8Replace(data []byte) string {
 	return string(bytes.ToValidUTF8(data, []byte("\uFFFD")))
-}
-
-// findRepoRoot 向上找含 contracts 的目录（与其它 caps 一致）。
-func findRepoRoot() (string, error) {
-	dir, err := os.Getwd()
-	if err != nil {
-		return "", err
-	}
-	for {
-		if _, err := os.Stat(filepath.Join(dir, "contracts", "capabilities", "v1")); err == nil {
-			return dir, nil
-		}
-		parent := filepath.Dir(dir)
-		if parent == dir {
-			return "", errors.New("alite: 未找到仓库根")
-		}
-		dir = parent
-	}
 }
 
 var _ = report.StatusComplete

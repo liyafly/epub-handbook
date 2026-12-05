@@ -70,12 +70,6 @@ type orderedTools struct {
 	Values map[string]bool
 }
 
-func (t *orderedTools) add(name string, ok bool) {
-	if !t.Values[name] && ok {
-		t.Values[name] = true
-	}
-}
-
 // toolProbe 报告某个外部工具是否可用。默认实现走 internal/extern
 // （INV-4：caps 不得 import os/exec）；测试注入桩，使 golden 与本机 PATH 无关。
 type toolProbe func(name string) bool

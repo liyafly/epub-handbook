@@ -126,8 +126,6 @@ func (l bookLayout) displayPath(p string) string {
 	return p
 }
 
-func (l bookLayout) outputPath() string { return filepath.Join(l.DistDir, l.OutputName) }
-
 func (l bookLayout) receiptPath() string { return filepath.Join(l.StateDir, "dist-sha256") }
 
 func (l bookLayout) hasFontConfig() bool { return l.FontConfig != "" }
