@@ -724,13 +724,6 @@ func fallbackPath(vals ...string) string {
 	return "<artifact>"
 }
 
-// RedlineCompare 是 legacy 两文件比对的人类入口（pre-commit hook / parity 用）。
-// 输出与退出码语义逐字对齐 scripts/validate_text_invariance.py；
-// 报告写到 stderr，由调用方自行重定向到文件。
-func RedlineCompare(before, after, check string, allowFontObfuscation, verbose bool) (int, error) {
-	return RedlineCompareWith(before, after, check, nil, allowFontObfuscation, verbose)
-}
-
 // RedlineCompareWith 在 RedlineCompare 基础上接受 structure normalize 报告
 // 文件路径（对齐 validate_text_invariance.py 的 --path-map），由本层载入并
 // 链式展开改名映射（cmd 层保持零 EPUB/redline 知识）。

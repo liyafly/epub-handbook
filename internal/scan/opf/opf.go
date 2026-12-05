@@ -375,16 +375,6 @@ func (p *Package) ItemByID(id string) (ManifestItem, bool) {
 	return ManifestItem{}, false
 }
 
-// ItemByHref 返回 manifest 中第一个 href 匹配的项。
-func (p *Package) ItemByHref(href string) (ManifestItem, bool) {
-	for _, it := range p.Manifest {
-		if it.Href == href {
-			return it, true
-		}
-	}
-	return ManifestItem{}, false
-}
-
 // HasNavProps 判断 properties 分词里是否含 nav。
 func HasNavProps(props string) bool {
 	return slices.Contains(strings.Fields(props), "nav")

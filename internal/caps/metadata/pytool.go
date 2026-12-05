@@ -19,6 +19,3 @@ func resolveRelativePath(baseFile, uriPath string) (string, error) {
 	}
 	return value, nil
 }
-
-//go:fix inline
-func strPtr(s string) *string { return new(s) }

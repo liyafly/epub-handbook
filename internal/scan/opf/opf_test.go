@@ -277,9 +277,9 @@ func TestParse(t *testing.T) {
 	if !ok || ch1.Fallback != "ch1-fb" || ch1.MediaType != "application/xhtml+xml" {
 		t.Errorf("ItemByID(ch1) = %+v, %v", ch1, ok)
 	}
-	fb, ok := pkg.ItemByHref("../ch1.html")
-	if !ok || fb.ID != "ch1-fb" || fb.ArchivePath != "ch1.html" {
-		t.Errorf("ItemByHref(../ch1.html) = %+v, %v", fb, ok)
+	fb, ok := pkg.ItemByID("ch1-fb")
+	if !ok || fb.ArchivePath != "ch1.html" {
+		t.Errorf("ItemByID(ch1-fb) = %+v, %v; href ../ch1.html must resolve to ch1.html", fb, ok)
 	}
 	remote, ok := pkg.ItemByID("remote")
 	if !ok || remote.ArchivePath != "" {
@@ -287,9 +287,6 @@ func TestParse(t *testing.T) {
 	}
 	if _, ok := pkg.ItemByID("nope"); ok {
 		t.Error("ItemByID(nope) found unexpected item")
-	}
-	if _, ok := pkg.ItemByHref("nope.xhtml"); ok {
-		t.Error("ItemByHref(nope.xhtml) found unexpected item")
 	}
 
 	// spine。

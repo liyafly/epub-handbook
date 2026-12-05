@@ -522,14 +522,14 @@ func TestRedlineCompareExitCodes(t *testing.T) {
 	buildEpubFile(t, before)
 	buildEpubFile(t, after)
 
-	code, err := RedlineCompare(before, after, "all", false, false)
+	code, err := RedlineCompareWith(before, after, "all", nil, false, false)
 	if err != nil {
 		t.Fatal(err)
 	}
 	if code != 0 {
 		t.Errorf("干净比对退出码 = %d", code)
 	}
-	code, err = RedlineCompare(before, after, "not-a-check", false, false)
+	code, err = RedlineCompareWith(before, after, "not-a-check", nil, false, false)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -560,8 +560,10 @@ func TestCapabilitiesListsContracts(t *testing.T) {
 	if len(contracts) != 22 {
 		t.Errorf("契约数 = %d, want 22", len(contracts))
 	}
-	if !strings.Contains(ImplementedIDs()[0], "epub.") {
-		t.Errorf("registry id 形态异常: %v", ImplementedIDs())
+	for id := range registry {
+		if !strings.HasPrefix(id, "epub.") {
+			t.Errorf("registry id 形态异常: %q", id)
+		}
 	}
 }
 

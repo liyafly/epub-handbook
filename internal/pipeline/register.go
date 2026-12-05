@@ -9,7 +9,6 @@ import (
 	"fmt"
 	"io/fs"
 	"os"
-	"sort"
 	"strconv"
 	"strings"
 
@@ -90,16 +89,6 @@ func register(id string, r Runner) {
 func Implemented(id string) bool {
 	_, ok := registry[id]
 	return ok
-}
-
-// ImplementedIDs 返回已注册的 capability id（排序）。
-func ImplementedIDs() []string {
-	out := make([]string, 0, len(registry))
-	for id := range registry {
-		out = append(out, id)
-	}
-	sort.Strings(out)
-	return out
 }
 
 func parseScopePaths(args Args) ([]string, error) {

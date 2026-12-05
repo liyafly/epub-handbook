@@ -78,27 +78,6 @@ func FindOpenTag(content, name string, from int) (Tag, bool) {
 	return Tag{}, false
 }
 
-// FindCloseTag 从 from 起找第一个 </name>（大小写不敏感），返回完整区间。
-func FindCloseTag(content, name string, from int) (Span, bool) {
-	needle := "</" + name
-	for pos := from; pos < len(content); {
-		i := strings.Index(strings.ToLower(content[pos:]), needle)
-		if i < 0 {
-			return Span{}, false
-		}
-		i += pos
-		j := i + len(needle)
-		for j < len(content) && isSpaceByte(content[j]) {
-			j++
-		}
-		if j < len(content) && content[j] == '>' {
-			return Span{Start: i, End: j + 1}, true
-		}
-		pos = i + len(needle)
-	}
-	return Span{}, false
-}
-
 // TagsIn 返回文档中全部同名开标签（按文档序）。
 func TagsIn(content, name string) []Tag {
 	var out []Tag
@@ -111,45 +90,6 @@ func TagsIn(content, name string) []Tag {
 		out = append(out, tag)
 		from = tag.Span.End
 	}
-}
-
-// AttrEdit 计算把 tag 的 attr 设为 value 所需的字节区间替换。
-// 属性已存在 → 替换值区间（保留原引号）；不存在 → 在开标签末尾追加。
-// ok=false 表示属性已是目标值，无需改动。
-func AttrEdit(content string, tag Tag, attr, value string) (span Span, replacement string, ok bool) {
-	if a, found := tag.Attr(attr); found {
-		if a.Value == value {
-			return Span{}, "", false
-		}
-		if a.Quote != 0 {
-			return a.ValueSpan, escapeAttr(value, a.Quote), true
-		}
-		// 无引号属性：把整个 name="value" 连带替换（借属性值回溯到 name 起点）。
-		start := a.ValueSpan.Start
-		for start > tag.Span.Start+1 && !isSpaceByte(content[start-1]) && content[start-1] != '=' {
-			start--
-		}
-		for start > tag.Span.Start+1 && isSpaceByte(content[start-1]) {
-			start--
-		}
-		eq := strings.IndexByte(content[start:a.ValueSpan.End], '=')
-		_ = eq
-		return Span{Start: start, End: a.ValueSpan.End}, attr + `="` + escapeAttr(value, '"') + `"`, true
-	}
-	insert := tag.Span.End - 1
-	if tag.SelfClose && insert > tag.Span.Start && content[insert-1] == '/' {
-		insert--
-	}
-	return Span{Start: insert, End: insert}, ` ` + attr + `="` + escapeAttr(value, '"') + `"`, true
-}
-
-func escapeAttr(v string, quote byte) string {
-	v = strings.ReplaceAll(v, "&", "&amp;")
-	v = strings.ReplaceAll(v, "<", "&lt;")
-	if quote == '\'' {
-		return strings.ReplaceAll(v, "'", "&#39;")
-	}
-	return strings.ReplaceAll(v, `"`, "&quot;")
 }
 
 func isWordByte(b byte) bool {
