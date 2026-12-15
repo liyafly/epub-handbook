@@ -2,39 +2,24 @@
 
 ## Unreleased
 
+## v0.6.0 - 2026-12-15
+
+从零做书（`epub book new --title/--author`、`add-chapter`、起始书封面与版权页）、有声同步（EPUB3 Media Overlays，`epub book transcribe` 与 `mediaOverlay` 变体）、变体覆盖层与按变体改元数据、epub-font 子集缓存、OPF 元数据与导航审计、四个新配方、构建时的 Kindle 检查，以及整本固定版式的规则、检查与 demo。新增配方与固定版式都还没有阅读器实测；有声同步只有 Reeden、Readest 的用户观察（缺版本与截图）。见 `docs/final/reader-matrix.yaml` 的 `untested_cases`。
+
+### Breaking
+
+- 删除 `epub.typography.optimize`（契约、`cli.json` 参数、`internal/caps/typography`、流水线注册、测试与 golden、CI 里的预设候选步骤）。样式预设不再注入已有书，只作新书起点：`epub book new <dir> --from-preset <name>` 一次性复制进书级 CSS。已含该能力生成的 `epub-preset-<hash>-*.css` 的书，这些 CSS 归本书所有，直接编辑，不再有工具维护。本条使 capability 减一，加上新增的 `epub.media.overlay.build`，总数仍为 22；`epub.typography.english.optimize` 不受影响。内嵌资源不再打包 `templates/style-presets/*/Styles/*.css`，预设目录 catalog 只读 `preset.json`。
+
 ### Added
 
-- 有声同步（EPUB3 Media Overlays）。新能力 `epub.media.overlay.build`：按章音频 + 词级时间轴（`contracts/schemas/v2/word-timings.schema.json`），逐句加 span、写 SMIL、OPF（`media-overlay`、`media:duration`、`media:active-class`）和高亮样式，音频原样不压缩放进包；匹配率低于 90%、缺时间轴、章节数不符时失败且不改动。capability 总数 21 → 22。
+- 有声同步（EPUB3 Media Overlays）。新能力 `epub.media.overlay.build`：按章音频 + 词级时间轴（`contracts/schemas/v2/word-timings.schema.json`），逐句加 span、写 SMIL、OPF（`media-overlay`、`media:duration`、`media:active-class`）和高亮样式，音频原样不压缩放进包；匹配率低于 90%、缺时间轴、章节数不符时失败且不改动。capability 总数回到 22。
 - `epub book transcribe`：经外部 `whisper-cli`（whisper.cpp）识别 `readAlong.audio` 里的 MP3 / M4A，缓存到状态目录 `asr/`；`book.json` 新增 `readAlong`，变体新增 `"mediaOverlay": true`（overlay 可省），构建时对它跑上面的能力，缺缓存时跳过并报 WARN。
 - `readAlong.audio` 可直接指向带章节标记的单个 m4b：`transcribe` 用外部 FFmpeg 按章无损切分（`-c copy`）到状态目录 `audio/`；M4A 章节先解码成 WAV 再交给 whisper。
 - `transcribe` 用 whisper.cpp 的 DTW 词时间（`--dtw`），不再用常把整段词压到段首的 token 时间；旧缓存会自动重做。插图段的高亮改为描边，图片不再盖住高亮。
 - 有声同步：句子首尾相接，朗读停顿时高亮停在上一句；新增语速体检 `media-overlay.timing-suspect`（词时间坏了时报 warn）；模型可放共享的 `whisper-models/`，`readAlong.model` 只写文件名，也可用 `EPUB_WHISPER_MODEL`。
 - 导航审计检查 SMIL：`text@src` 能解析、音频在包内、clip 为正且不倒退、`media:duration` 与 clip 合计一致。
 - EPUB 输入上限从 512 MiB 放宽到 2 GiB（解压总量 4 GiB）；新增的音频从磁盘直接写进包，不占 512 MiB 内存缓存。
-- 新指南 [做有声同步版](docs/how-to/read-along.md)；SPEC §5.14。阅读器：Reeden 据所有者反馈可播放，待记录；Readest 待测。
-
-### Changed
-
-- epub-font 缓存子集结果：字符集不变的重建跳过子集化和只看字体的检查。合成测试书（30 万字、24 MB 可变字体、带 Kindle 变体）重建中位数 17.3 秒 → 8.1 秒。`EPUB_FONT_CACHE` 可改位置或设 `off` 关闭。
-- 变体可写 `metadata`（书名、标识符等），打包后、检查之前改写，算作变体的源；`epub.metadata.edit` 改标识符时同步 NCX `dtb:uid`；导航审计新增 `ncx-uid-mismatch` error（对应 EPUBCheck NCX-001）。
-- `epub book build`：和现有成品逐字节相同的输出不再覆盖，修改时间不变，也不再往交付记录追加重复行（终端显示 `Unchanged`）。
-
-- 书级变体覆盖层可以替换源树里已有的 XHTML（nav 除外）、替换或新增图片；仍不允许 nav、NCX、字体和新章节。正文一致由变体对通用版的 `text` 红线保证（原本就阻断）。覆盖层替换了 OPF 时，新 manifest 没列的图片不进该变体的包，阅读器各自的切图不必都塞进通用版。
-
-### Fixed
-
-- `EPUB_FONT_BIN` 现在也作用于 `epub.font.subset` 和 `epub.font.coverage.analyze`（构建里的子集化与覆盖检查）；之前只有 inject 和 import 认它，provider 不在 PATH 上时构建会报找不到。
-
-## v0.6.0 - 2026-11-10
-
-从零做书（`epub book new --title/--author`、`add-chapter`、起始书封面与版权页）、OPF 元数据与导航审计、四个新配方、构建时的 Kindle 检查，以及整本固定版式的规则、检查与 demo。新增配方与固定版式都还没有阅读器实测，见 `docs/final/reader-matrix.yaml` 的 `untested_cases`。
-
-### Breaking
-
-- 删除 `epub.typography.optimize`（契约、`cli.json` 参数、`internal/caps/typography`、流水线注册、测试与 golden、CI 里的预设候选步骤）。样式预设不再注入已有书，只作新书起点：`epub book new <dir> --from-preset <name>` 一次性复制进书级 CSS。已含该能力生成的 `epub-preset-<hash>-*.css` 的书，这些 CSS 归本书所有，直接编辑，不再有工具维护。capability 总数 22 → 21；`epub.typography.english.optimize` 不受影响。内嵌资源不再打包 `templates/style-presets/*/Styles/*.css`，预设目录 catalog 只读 `preset.json`。
-
-### Added
-
+- 新指南 [做有声同步版](docs/how-to/read-along.md)；SPEC §5.14。阅读器：Reeden、Readest 用户实测能播放并逐句高亮（warn，待补版本与截图）；Apple Books 未找到播放入口；Kindle 不支持。
 - `epub.metadata.edit` 1.1.0：`metadata_json` 新增 `series`、`series_position`、`title_sort`、`author_sort`，写成 EPUB 3 的 `belongs-to-collection` / `group-position` 与 `file-as`。
 - 固定版式 demo `templates/fxl-demo/`：封面、跨页对开、图上压字、纯文字页，素材自造，独立打包到自己的 `dist/`；CI 构建后跑导航审计和 EPUBCheck。阅读器待测。
 - 导航审计识别固定版式（全局 `rendition:layout`，spine 项 `rendition:layout-*` 可覆盖；判断放在 `internal/scan/opf`，image_layout 共用）：只被固定版式页面引用的样式表跳过三项字号检查；新增 `fxl-viewport-missing` / `fxl-viewport-size-missing`（error）、`fxl-aspect-ratio-mixed`、`page-spread-on-reflowable`（warn）；整本固定版式的 page-list 不再报缺页码标记。合成测试包在 `testdata/fxl/minimal/`。
@@ -63,6 +48,10 @@
 
 ### Changed
 
+- epub-font 缓存子集结果：字符集不变的重建跳过子集化和只看字体的检查。合成测试书（30 万字、24 MB 可变字体、带 Kindle 变体）重建中位数 17.3 秒 → 8.1 秒。`EPUB_FONT_CACHE` 可改位置或设 `off` 关闭。
+- 变体可写 `metadata`（书名、标识符等），打包后、检查之前改写，算作变体的源；`epub.metadata.edit` 改标识符时同步 NCX `dtb:uid`；导航审计新增 `ncx-uid-mismatch` error（对应 EPUBCheck NCX-001）。
+- `epub book build`：和现有成品逐字节相同的输出不再覆盖，修改时间不变，也不再往交付记录追加重复行（终端显示 `Unchanged`）。
+- 书级变体覆盖层可以替换源树里已有的 XHTML（nav 除外）、替换或新增图片；仍不允许 nav、NCX、字体和新章节。正文一致由变体对通用版的 `text` 红线保证（原本就阻断）。覆盖层替换了 OPF 时，新 manifest 没列的图片不进该变体的包，阅读器各自的切图不必都塞进通用版。覆盖层图片也可以换格式：源树没有同名文件、同目录只有一个同名不同扩展名的图片时替换它，并用字节编辑改写 XHTML 引用与 OPF 的 href、media-type；CSS 引用、有歧义或残留引用时构建失败。
 - 范围改为“可重排为主，支持整本固定版式”：SPEC 新增 §5.13 固定版式，§0 写明整本 `pre-paginated` 的书豁免安全底座第 1、4 项；A-lite 只用于可重排书。README、术语表、阅读器指南与终极实践手册同步；`reader-matrix.yaml` 加 `fxl_epub` lane 和待测的 `external-production-fxl`。
 - `epub book import` 遇到非 OEBPS 布局不再停止，自动原样保留并按原布局构建；`--legacy-layout` 仍接受，已无作用。
 - 构建终端每项检查一行：字体缺字合成一行（只报缺字最多的字体，正文与 CSS/配置/生成文本分开计数）；失败列出 error finding 及位置，不再打印整份 JSON；与上一版成品的比对只打一行。
@@ -74,6 +63,9 @@
 
 ### Fixed
 
+- `EPUB_FONT_BIN` 现在也作用于 `epub.font.subset` 和 `epub.font.coverage.analyze`（构建里的子集化与覆盖检查）；之前只有 inject 和 import 认它，provider 不在 PATH 上时构建会报找不到。
+- 章末注释容器保持可见（SPEC §1）：用 `display:none` 隐藏整组会让 Kindle 转换丢掉全部注释目标（Kindle Previewer W14001），弹注失效，`@media amzn-kf8` 覆盖也救不回来；证据记在 reader-matrix 的 `hidden-footnotes-container`。
+- epub-font CSS 角色子集：`text-transform` 大小写变体只加大小写映射真正改变的字。之前中文和标点映射到自身也被计入，一条大写规则就让每个字体都退回全书字集。
 - `epub book add-chapter --after <章>`：那一章在目录里带小节时，新章不再被插成它的最后一个小节，而是插在这一章（含小节）之后、与它同级；nav 和 NCX 都按最外层的目录项算。
 - `epub.cover.replace` 换封面时，旧的 `~slim` 长屏封面被一起删除或被留下都会给 warn，提示补新的长屏图；以前不提示。
 - `epub.structure.normalize` 反混淆改名时，`~slim` 长屏图跟随同名普通图的新文件名（如 `f100.jpg` / `f100~slim.jpg`），不再按自己的 manifest ID 改成不配对的名字。
