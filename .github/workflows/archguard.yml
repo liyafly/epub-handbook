@@ -55,7 +55,8 @@ jobs:
         # 取代 SPEC-go-modern-guidelines 的规则表：modernizer 有差异就红。
         run: |
           test -z "$(gofmt -l .)" || { gofmt -l .; exit 1; }
-          diff=$(go fix -diff ./... 2>/dev/null)
+          # 只看 diff：重复的修复被跳过时 go fix -diff 也会退出 1，但没有改动（与 pre-commit 一致）。
+          diff=$(go fix -diff ./... 2>/dev/null) || true
           [ -z "$diff" ] || { printf '%s\n' "$diff"; echo "::error::运行 go fix ./... 后提交"; exit 1; }
 
       - name: git diff --check
