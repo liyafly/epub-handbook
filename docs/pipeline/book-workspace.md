@@ -108,7 +108,7 @@ OEBPS 布局的书在解包后加一个空的 `reader.css`（放在第一份样�
 - `"readers": [...]` 仅作文档，不生成任何东西。
 - 旧布局把同样的 `{"variants": {...}}` 写在制作区的 `variants.json`，覆盖层路径相对制作区；它不影响布局识别。
 
-覆盖层镜像 EPUB 树（如 `OEBPS/Styles/reader.css`），**只允许替换或新增 `.css` 与图片、替换 OPF、替换源树里已有的 XHTML（nav 除外）**；出现 nav、NCX、字体、新 XHTML 或其他文件即在构建前报错。替换的 XHTML 只改排版结构：变体对通用版的 `text` 红线照常阻断。覆盖层替换了 OPF 时，新 manifest 没列的图片不进该变体的包（终端报一行数量），引用了未列图片的页面由导航审计报 error。`new` 和 `import` 的书自带空的 `reader.css`，在 OPF 和每个 XHTML 里排在最后，覆盖层只需替换它，只写与通用版不同的规则；不要整份复制已有样式表。Kindle 上调不好的装饰页用配方 [page-image](../../templates/recipes/page-image/recipe.md)：通用版隐藏整图，覆盖层显示整图、隐藏文字版。不要写阅读器识别查询（SPEC §5.6.1）。
+覆盖层镜像 EPUB 树（如 `OEBPS/Styles/reader.css`），**只允许替换或新增 `.css` 与图片、替换 OPF、替换源树里已有的 XHTML（nav 除外）**；出现 nav、NCX、字体、新 XHTML 或其他文件即在构建前报错。替换的 XHTML 只改排版结构：变体对通用版的 `text` 红线照常阻断。覆盖层替换了 OPF 时，新 manifest 没列的图片不进该变体的包（终端报一行数量），引用了未列图片的页面由导航审计报 error。`new` 和 `import` 的书自带空的 `reader.css`，在 OPF 和每个 XHTML 里排在最后，覆盖层只需替换它，只写与通用版不同的规则；不要整份复制已有样式表。某页差别大到叠加规则撤不掉通用写法时，把该页样式拆成只给它链接的小文件，覆盖层整份替换这个小文件。Kindle 上调不好的装饰页用配方 [page-image](../../templates/recipes/page-image/recipe.md)：通用版隐藏整图，覆盖层显示整图、隐藏文字版。只差几行样式的 Kindle 调整直接在通用版写 `@media amzn-kf8`，不必开变体（见[阅读器指南](../guide/readers.md)）；SPEC §5.6.1 只禁止文白对照用它。
 
 **换图片格式**：覆盖层里的 `D/x.jpg` 在源树没有同名文件、却恰有一个同目录同名的 `D/x.webp`（任意两种图片扩展名）时，该变体删去 `x.webp`、放入 `x.jpg`，并把 XHTML 的 `img@src`、SVG `image@href` 和 OPF manifest 的 `href`、`media-type` 改过去（只改扩展名的字节，不改别处）。不用替换 XHTML，通用版与其他变体不受影响。CSS 引用了被换的图、同名候选不止一个、或改完后 XHTML 里仍有旧文件名时，构建前报错。典型用法：通用版用透明 WebP，Kindle 覆盖层放同名 JPEG。
 

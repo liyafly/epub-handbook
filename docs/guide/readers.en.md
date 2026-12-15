@@ -2,7 +2,7 @@
 
 [中文](readers.md) · [Guide home](README.en.md)
 
-Three readers come first: **Apple Books, Kindle and Reeden**. A book that breaks on any of them is not ready. Readest is a secondary target: the basic version only has to read well.
+The generic version should display well in most readers; the main ones are **Apple Books, Kindle, Reeden and Readest**. A book that breaks on any of the first three is not ready. Readest is less stable, so the generic version only has to read well there. Duokan gets only popup notes and full-screen images.
 
 ## Choosing a font while reading
 
@@ -51,7 +51,9 @@ The generic version just has to read well. Readest recognises books by their con
 
 ## Duokan
 
-Not a main target. Reset its layout settings before checking: custom spacing or first-line indent can break flush-left lines and line spacing, which is easy to mistake for a style bug. No CSS can target Duokan alone, so any Duokan-only change needs its own version, such as the rule-free [letter](../../templates/recipes/letter-paper/recipe.md) package.
+Not adapted in general. Only two things are: popup notes (the Duokan-compatible form; see [SPEC §1](../final/SPEC-实现约束.md#1-弹注footnote-popup), Chinese) and full-screen images (`duokan-page-fullscreen` and the tall `~slim` cover; see [reader extensions](../pipeline/reference-reader-extensions.md), Chinese). A special book may skip even these.
+
+Reset its layout settings before checking: custom spacing or first-line indent can break flush-left lines and line spacing, which is easy to mistake for a style bug. No CSS can target Duokan alone; when one book really needs Duokan-only changes, it needs its own version, such as the rule-free [letter](../../templates/recipes/letter-paper/recipe.md) package.
 
 ## Fixed layout
 
@@ -98,6 +100,8 @@ New books from `epub book new` come with an empty `Styles/reader.css`, loaded la
 Books imported with `epub book import` get one too (next to the book's existing stylesheets). For a book imported earlier, run `epub book reader-layer my-book`: it lists the file in the OPF and links it as the last stylesheet of every chapter; if any page cannot be edited safely, no file is changed.
 
 Do not copy a whole stylesheet into the overlay and edit it: you would have to keep two copies in step. The overlay's `reader.css` holds only the rules that differ for that version.
+
+When one page differs so much in a reader that added rules cannot undo the generic ones (a title page, for example), move that page's styles out of the big stylesheet into a small file linked only from that page. The overlay replaces the small file whole; everything else stays shared.
 
 ### Decorative pages that look wrong on Kindle
 

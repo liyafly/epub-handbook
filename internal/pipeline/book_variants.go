@@ -10,8 +10,8 @@ package pipeline
 // 其余一切（nav、NCX、新章节、字体……）在构建前直接报错。替换的 XHTML 只能改
 // 排版结构：构建对每个变体跑「正文与通用版逐字一致」的 text 红线，不一致即失败。
 // 覆盖层替换了 OPF 时，新 manifest 没列的图片不进包，变体只带自己用的图。
-// 不做任何阅读器识别 CSS（SPEC §5.6.1 禁止 amzn-kf8 等）；
-// 只差样式时，在覆盖层里替换 Styles/reader.css 一类文件即可。
+// 只差样式时，在覆盖层里替换 Styles/reader.css 一类文件即可；只差几行的
+// Kindle 样式也可以不开变体，直接在通用 CSS 里写 @media amzn-kf8。
 
 import (
 	"bytes"

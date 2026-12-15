@@ -23,7 +23,7 @@ import (
 	"github.com/liyafly/epub-handbook/internal/zipfs"
 )
 
-const readerLayerCSS = "@charset \"utf-8\";\n/* 阅读器覆盖层入口：默认为空。变体覆盖层（variants/<名称>/）只需替换本文件。\n * 不要在这里写阅读器识别查询（SPEC §5.6.1 禁止 amzn-kf8 / amzn-mobi）。 */\n"
+const readerLayerCSS = "@charset \"utf-8\";\n/* 阅读器覆盖层入口：默认为空。变体覆盖层（variants/<名称>/）只需替换本文件。\n * 只差几行的 Kindle 样式可在通用 CSS 里写 @media amzn-kf8，不必开变体。 */\n"
 
 // BookReaderLayerOptions 是 epub book reader-layer 的输入。
 type BookReaderLayerOptions struct {

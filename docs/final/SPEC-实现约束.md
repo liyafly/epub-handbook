@@ -24,6 +24,8 @@
 
 整本 `pre-paginated` 的书（§5.13）豁免第 1 项（可调字号）和第 4 项（图片宽度用百分比），其余三项照常。
 
+目标阅读器：通用版要在 Apple Books、Kindle、Reeden、Readest 上正常显示；多看只适配弹注和全屏图（见[阅读器指南](../guide/readers.md)）。
+
 验收三态：每个目标阅读器对每个增强只判**增强生效 / 退回可读 / 坏掉**。增强可以失败，但必须失败成可读；只有「坏掉」阻断交付。`reader-matrix.yaml` 新条目可选加 `outcome: enhanced | degraded | broken`，与既有 `status`（`pass | warn | fail | na`）并存；旧条目不迁移，守卫不变。
 
 规则依据：每条硬规则应能说出依据——实测（`reader-matrix` / fixture）、用户决策或推导。推导得来的规则是待验证假设，允许说明理由后不照做。书级调参数值（环绕宽度、文白比例、头图宽度等）是配方默认起点，来源见各 `recipe.md`，不是硬规则。
@@ -193,7 +195,7 @@
 - 字体：书信是固定字体角色，绑定专用别名 `tszt-letter`，不随正文换字；换字体只改 `fonts.json` 的指向。
 - 横线：每段文字包在 `span.letter-rule` 里，用行内 `border-bottom` 逐行画线，段落可以拆页，长短信同一写法。空行用 `.letter-gap`。不得改回段落或容器背景，也不得改成渐变，原因见配方的“坑点”。
 - 顶格写 `0em`，`text-indent` 与 `duokan-text-indent` 都写。不带单位的 `0` 不作为多看路径。
-- 回退：Kindle 与其他阅读器同包，经 `@media amzn-kf8` 去掉横线，`epub.kindle.compatibility.check` 的 `kindle.css-amzn-media-query` warn 是预期结果。§5.6.1 对这个媒体查询的限制只适用于文白对照。多看单独出无横线变体，叠加 `reader-duokan.css`，因为没有 CSS 能单独识别多看。
+- 回退：Kindle 与其他阅读器同包，经 `@media amzn-kf8` 去掉横线，`epub.kindle.compatibility.check` 的 `kindle.css-amzn-media-query` warn 是预期结果。§5.6.1 对这个媒体查询的限制只适用于文白对照。多看不专门适配；某本书需要时可另出无横线变体，叠加 `reader-duokan.css`，因为没有 CSS 能单独识别多看。
 - 验收：先恢复阅读器默认版式。多看调过“版式”里的间距或首行缩进后，顶格和横线的现象不能作为样式结论。
 
 ## 5.10) 边框、阴影与便签文本框

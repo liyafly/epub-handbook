@@ -54,9 +54,9 @@
 | --- | --- | --- |
 | Apple Books、Reeden、Readest | 通用包 | 有横线 |
 | Kindle | 通用包，靠 [recipe.css](recipe.css) 末尾的 `@media amzn-kf8` | 无横线，其余不变 |
-| 多看 | 多看变体，叠加 [reader-duokan.css](reader-duokan.css) | 无横线，其余不变 |
+| 多看 | 默认用通用包，不专门适配；需要时另出变体，叠加 [reader-duokan.css](reader-duokan.css) | 变体：无横线，其余不变 |
 
-多看没有 CSS 能单独识别，所以要单独出一个包。在书的 `book.json` 里登记变体，覆盖层放这份样式，并作为样式表最后加载的 `reader.css`；做法见[书级工作区](../../../docs/pipeline/book-workspace.md)的“变体”。
+多看不专门适配。某本书要在多看上去掉横线时，因为没有 CSS 能单独识别多看，只能单独出一个包。在书的 `book.json` 里登记变体，覆盖层放这份样式，并作为样式表最后加载的 `reader.css`；做法见[书级工作区](../../../docs/pipeline/book-workspace.md)的“变体”。
 
 ## 坑点
 

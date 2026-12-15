@@ -12,7 +12,7 @@
 | [page-image](page-image/recipe.md) | Kindle 版装饰页换整页图 → 其他阅读器用文字版 | 合成样本 Kindle Previewer 转换通过，目测待测；一本书书级通过 | [阅读器矩阵 untested_cases](../../docs/final/reader-matrix.yaml) |
 | [vertical-title-art](vertical-title-art/recipe.md) | 左侧竖排章题 + 右侧章首图 → 横排章题在图上方 | 仅 Chrome 预检，阅读器待测 | [reader-matrix untested_cases](../../docs/final/reader-matrix.yaml) |
 | [image-preview](image-preview/recipe.md) | 多看 / Reeden 点图预览带题注 → 普通整宽图 + 图下题注；可选 spine 整屏图页 | 仅 Chrome 预检，阅读器待测 | [reader-matrix untested_cases](../../docs/final/reader-matrix.yaml) |
-| [letter-paper](letter-paper/recipe.md) | 无边框纸面、顶格/空两格/右对齐、固定书信字体；纯 CSS 横线逐行跟随文字；Kindle 经 `amzn-kf8` 省略，多看变体省略 | 通用包与多看变体用户确认，未记录版本；规则见 SPEC §5.9.1 | [reader-matrix untested_cases](../../docs/final/reader-matrix.yaml) |
+| [letter-paper](letter-paper/recipe.md) | 无边框纸面、顶格/空两格/右对齐、固定书信字体；纯 CSS 横线逐行跟随文字；Kindle 经 `amzn-kf8` 省略；多看默认不适配，可选无横线变体 | 通用包与多看变体用户确认，未记录版本；规则见 SPEC §5.9.1 | [reader-matrix untested_cases](../../docs/final/reader-matrix.yaml) |
 | [tate-chu-yoko](tate-chu-yoko/recipe.md) | 竖排里两三位数字横排成一格 → 数字侧躺 | 阅读器待测；规则见 SPEC §5.12（推导，待验证） | [reader-matrix untested_cases](../../docs/final/reader-matrix.yaml) |
 | [opentype-features](opentype-features/recipe.md) | 嵌入字体的旧式数字、小型大写、连字 → 普通字形 | 阅读器待测；公共包不带字体，效果只能书级验证；规则见 SPEC §8（推导，待验证） | [reader-matrix untested_cases](../../docs/final/reader-matrix.yaml) |
 | [cjk-punctuation](cjk-punctuation/recipe.md) | 标点挤压、行尾悬挂、中西文间距 → 完全不变 | 阅读器待测 | [reader-matrix untested_cases](../../docs/final/reader-matrix.yaml) |

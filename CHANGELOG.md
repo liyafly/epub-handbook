@@ -2,6 +2,11 @@
 
 ## Unreleased
 
+### Changed
+
+- 阅读器定位：通用版要在 Apple Books、Kindle、Reeden、Readest 上正常显示；多看只适配弹注和全屏图，书信配方的多看无横线变体改为按书可选。
+- `epub book new` / `reader-layer` 生成的 `reader.css` 注释不再说禁止 `@media amzn-kf8`（SPEC §5.6.1 只管文白对照），改为提示只差几行的 Kindle 样式可直接写在通用 CSS 里。指南补一条：某页在某个阅读器上差别太大时，把它的样式拆成小文件，变体整份替换这个小文件，不复制大样式表。
+
 ## v0.6.0 - 2026-12-15
 
 从零做书（`epub book new --title/--author`、`add-chapter`、起始书封面与版权页）、有声同步（EPUB3 Media Overlays，`epub book transcribe` 与 `mediaOverlay` 变体）、变体覆盖层与按变体改元数据、epub-font 子集缓存、OPF 元数据与导航审计、四个新配方、构建时的 Kindle 检查，以及整本固定版式的规则、检查与 demo。新增配方与固定版式都还没有阅读器实测；有声同步只有 Reeden、Readest 的用户观察（缺版本与截图）。见 `docs/final/reader-matrix.yaml` 的 `untested_cases`。
