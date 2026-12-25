@@ -38,6 +38,7 @@ Check both. iPad is not tested separately.
 - Every build runs a static Kindle check on each output. The terminal shows one line with the error, warn and info counts; details are in `.epub/report.html`. It only reports and does not block, except that an error (a WebP image, for example) fails the build of a reader version named `kindle`, and `out/` stays unchanged. `readers` in `book.json` is only a note and does not affect the check.
 - Use JPEG or PNG for images. WebP does not work on Kindle and SVG is unreliable; see [SPEC §5.1](../final/SPEC-实现约束.md#51-图片格式兼容) (Chinese).
 - When only styles differ, prefer `@media amzn-kf8` in the generic version; other readers skip it. The Kindle check that runs on every build reports a warning for it, which is expected. When content must differ too, use a reader version (below). Do not use this query for parallel text; see [SPEC §5.6.1](../final/SPEC-实现约束.md#561-文白对照左右兼容) (Chinese).
+- Following the universal defaults in [SPEC §5.5.2](../final/SPEC-实现约束.md#552-正文首行缩进) (Chinese)—zero horizontal `margin`/`padding` on `@page`, `body`, and wrappers around indented paragraphs, plus `p { text-indent: 2em; }`—keeps first-line indents consistent on Kindle (including larger font sizes on KFX) and other readers in a single generic EPUB without a Kindle-only indent variant. When converting with Calibre, disable its default `1.5em` indent and `5pt` page margin overrides.
 
 ## Reeden
 

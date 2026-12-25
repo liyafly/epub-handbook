@@ -112,8 +112,8 @@
 
 ## 5.5) 正文页盒模型
 
-- 普通可重排正文页的 `body` 不允许同时使用 `width:100%` 与左右 `padding`；正文页应保持 auto 宽度，让 padding 计入可用行宽，避免阅读器右侧裁切。
-- 正文页如需页面留白，优先使用 `body { margin:0; padding:... }`，并显式设置 `box-sizing:border-box` / `-webkit-box-sizing:border-box`。
+- 普通可重排正文页默认将 `@page` 与 `body` 的左右 `margin` / `padding` 设为 `0`（`@page { margin: 0; padding: 0; }`、`body { margin: 0; padding: 0; }`），页边距交由阅读器自身设置控制，同时避免触发 Kindle KFX 对首行缩进的百分比折算（见 §5.5.2）。
+- 不允许在 `body` 上同时使用 `width:100%` 与左右 `padding`；若特定页面确需额外留白，保持 `width: auto` 并显式设置 `box-sizing:border-box` / `-webkit-box-sizing:border-box`，避免阅读器右侧裁切。
 
 ## 5.5.1) 阅读器字号缩放
 
@@ -124,6 +124,17 @@
 - 其它元素不用绝对字号（`px` / `pt` 等，或 `small`、`medium` 等绝对关键字）与视口字号（`vw` / `vh`）：它们不随根字号变化，阅读器放大时这部分文字不动。A-lite 海报页（`.fullpage`）与 `0` / `1px` 隐藏文字惯用法除外。Reeden 测试版会把 `p { font-size: 16px }` 一起放大，但 WebView 类阅读器按 CSS 语义不会，不能据此放宽。
 - 自动 gate：`epub run epub.package.nav.audit` 对 `html` / `:root` / `*` 字号声明报 error（`css-root-font-size`，书级构建阻断）；对普通 `body` 报 info（`css-body-font-size`，仅提示冗余）；对其它元素的绝对/视口字号报 warn（`css-fixed-font-size`，人工复核后改为相对单位或说明理由）。只被固定版式页面引用的样式表不做这三项检查（§5.13）。
 - 证据边界与实测方法见[字号缩放探针](../../templates/font-scale-probe/README.md)；`body` 若在其它阅读器复现锁定，再升级为 warn / error。
+
+## 5.5.2) 正文首行缩进
+
+> 依据：CSS `text-indent` 继承与单位换算机制推导，及 2026-12-25 KPW6（6 号字）单变量实机对照观察（见 `reader-matrix.yaml` 的 `kindle-kfx-left-space-indent`，无固件号与截图，记为 warn）。本节不扩充 §0 的五项安全底座，自动检查只报 warn/info。
+
+- 缩进直接声明在段落元素（`p` 或正文段落类）上，使用纯 `em`（中文通用起点 `2em`，英文小说见 §5.9）。不使用绝对长度（`px` / `pt` / `cm` / `mm` / `in` / `pc` / `q`）或视口单位（`vw` / `vh` 等），否则读者放大字号时缩进不会等比放大，视觉上会明显变窄；也不用全角空格（`U+3000`）凑缩进。
+- 不在 `html` / `:root` / `*` / `body` 上声明非零 `text-indent`：CSS `text-indent` 继承的是计算后的长度值，父容器设缩进、子段落或内联改 `font-size` 会稀释缩进比例，也会误伤标题、图注与表格。
+- **页面与祖先容器左右留白归零（通用写法，不需要 Kindle 专用分支）**：普通正文页的 `@page`、`body` 以及包裹正文 `<p>` 的祖先容器（如 `section`、`div`）均将左右 `margin` / `padding` 设为 `0`，页边距交由阅读器自身控制。2026-12-25 KPW6（6 号字）单变量实机对照复现：存在非零 `margin-left` / `padding-left` 时，Kindle KFX 会把 `text-indent: 2em` 折算为页宽百分比（`%`），导致大字号下缩进缩水至约 1.5 字；清零后恢复满 2 字。主流阅读器均自带页边距设置，此修法写入通用版 `base.css` 即可通吃各阅读器，无需单独拆分 Kindle 变体。
+- OPF 的 `<dc:language>` 与 XHTML 根的 `xml:lang` / `lang` 应与正文语言一致（中文标 `zh` 或 `zh-CN`，英文标 `en`），避免阅读器按错语言规则排版。
+- 排查与验收前提：对比缩进宽度时挑**普通汉字开头**的段落，避开 `“`、`《`、`（` 等行首全角开标点挤压造成的视觉误判；经过 Calibre 转换时确认未被默认 `1.5em` 缩进覆写，也未在页面设置里加入默认 `5pt` 左边距。
+- 自动检查：`epub run epub.package.nav.audit` 对非零的绝对/视口单位 `text-indent` 报 warn（`css-fixed-text-indent`，`.fullpage` 海报除外），对 `html` / `:root` / `*` / `body` 上的非零 `text-indent` 报 warn（`css-inherited-text-indent`，`body.fullpage` 除外），对 `@page` 与普通 `body` 上的非零左侧 `margin`/`padding` 报 info（`css-page-left-space`，`body.fullpage` 除外）。只被固定版式页面引用的样式表跳过这三项（§5.13）。
 
 ## 5.6) 图片环绕兼容
 
@@ -445,6 +456,7 @@ AI 可自动执行；review 时通过外部 diff 工具（Calibre Editor / VS Co
 | 封面红线 | `epub redline --check cover before.epub after.epub` | 退出码 0 |
 | 全量红线 | `epub redline --check all before.epub after.epub` | 退出码 0 |
 | 阅读器字号缩放 | `epub run epub.package.nav.audit --input after.epub --json` | 无 `css-root-font-size` error；`css-fixed-font-size` warn 已修改或说明（§5.5.1） |
+| 正文首行缩进 | `epub run epub.package.nav.audit --input after.epub --json` | `css-fixed-text-indent` / `css-inherited-text-indent` warn 已修改或说明（§5.5.2） |
 | 页面级配色锁定 | `epub run epub.package.nav.audit --input after.epub --json` | `css-page-color-lock` warn 已修改或说明理由（§7） |
 
 上表适用于普通清洗。进入 §10.1.1 后，正文变化由已核验的决策 artifact 负责证明；其余红线仍必须逐项通过，不得声称“全量红线通过”。

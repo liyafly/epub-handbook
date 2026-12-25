@@ -451,6 +451,7 @@ func (ins *inspector) inspectOPF(ctx context.Context) {
 	ins.checkMetadataRefines(ctx)
 	ins.checkCSSURLs(ctx, pkg, manifestPaths)
 	ins.checkReaderFontScaling(ctx, pkg)
+	ins.checkTextIndent(ctx, pkg)
 	ins.checkFixedLayout(ctx, pkg)
 	ins.checkMediaOverlays(ctx, pkg)
 	ins.checkNCXUID(ctx, pkg)

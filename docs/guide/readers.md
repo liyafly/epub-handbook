@@ -38,6 +38,7 @@
 - 每次构建都对每个成品跑 Kindle 静态检查，终端一行列出 error、warn、info 的数量，明细在 `.epub/report.html`。它只提示，不阻断；只有名为 `kindle` 的阅读器版本遇到 error（比如 WebP 图片）时构建才失败，`out/` 不变。`book.json` 里的 `readers` 只是备注，不影响检查。
 - 图片用 JPEG 或 PNG。WebP 不能用于 Kindle，SVG 也不可靠，见 [SPEC §5.1](../final/SPEC-实现约束.md#51-图片格式兼容)。
 - 只有样式不同时，优先在通用版里写 `@media amzn-kf8`，其他阅读器会跳过它。每次构建的 Kindle 检查会对它报一条警告，这是预期结果。内容也要不同时，用下面的阅读器版本。文白对照不要用这个查询，见 [SPEC §5.6.1](../final/SPEC-实现约束.md#561-文白对照左右兼容)。
+- 通用版按 [SPEC §5.5.2](../final/SPEC-实现约束.md#552-正文首行缩进) 将 `@page`、`body` 及包裹正文 `<p>` 的容器左右留白设为 `0`、`p { text-indent: 2em; }`，一份 EPUB 即可在 Kindle（含 KPW6 大字号）与其他阅读器保持一致缩进，无需单拆 Kindle 缩进变体；如经 Calibre 转格式，注意去掉默认 `1.5em` 缩进与 `5pt` 页边距覆写。
 
 ## Reeden
 

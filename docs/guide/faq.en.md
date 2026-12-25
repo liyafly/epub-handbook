@@ -55,6 +55,7 @@ That is serious: some step changed the words. Do not deliver that file; find the
 | The right edge is cut off | Do not give `body` both `width:100%` and left/right `padding`. See [SPEC §5.5](../final/SPEC-实现约束.md#55-正文页盒模型) |
 | Images too big or too small | Put a percentage width on the `figure` and use `width:100%; height:auto` on the image. See [SPEC §5.6](../final/SPEC-实现约束.md#56-图片环绕兼容) |
 | Layout breaks at large font sizes | Replace `px` and `vh` with `em` and `%` |
+| First-line indent shrinks at larger font sizes or on Kindle (e.g. 2 chars looks like 1.5) | Check a paragraph starting with a normal character first (opening CJK punctuation such as `“` or `《` is compressed). A common trigger is a non-zero left `margin` or `padding` on `@page`, `body`, or a wrapper around `p`, which causes Kindle KFX to convert `text-indent: 2em` into a viewport `%`; zero those horizontal margins/paddings in the generic `base.css` (no Kindle-only variant needed). Also check for fixed `pt`/`px`/`cm` indents, inherited `text-indent` on `body`, Calibre's default `1.5em`/`5pt` overrides, and matching `<dc:language>` / `xml:lang`. See [SPEC §5.5.2](../final/SPEC-实现约束.md#552-正文首行缩进) (Chinese) |
 | Images vanish in night mode | Black line art on a transparent background disappears on dark pages. See the [theme-aware art recipe](../../templates/recipes/theme-adaptive-art/recipe.md) |
 | Apple Books shows the old version | Delete the old book from the library, then import again |
 | Readest shows the old version | See [Readers · Readest](readers.en.md#readest) |

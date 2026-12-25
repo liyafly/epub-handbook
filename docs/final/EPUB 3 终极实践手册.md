@@ -257,6 +257,11 @@ CSS 字体角色模式通过可证明的字体族与选择器范围缩小字符�
 ```css
 @charset "utf-8";
 
+@page {
+  margin: 0;
+  padding: 0;
+}
+
 html {
   /* 不在 html / :root / body 上写 font-size：会覆盖阅读器字号设置，见 SPEC §5.5.1 */
   -webkit-box-sizing: border-box;
@@ -272,17 +277,19 @@ html {
 
 body {
   margin: 0;
-  padding: 0 1em;
+  padding: 0;
   -webkit-box-sizing: border-box;
   box-sizing: border-box;
   line-height: 1.7;
   text-align: justify;
+  /* 左右留白交由阅读器页边距控制，避免 Kindle KFX 把 em 缩进折算为页宽 %（SPEC §5.5.2） */
   /* 自由模式默认不设 font-family；锁定模式的直接 body 规则放在 fonts.css */
 }
 
 p {
   margin: 0.6em 0;
   text-indent: 2em;
+  duokan-text-indent: 2em;
 }
 
 h1, h2, h3, h4, h5, h6 {
@@ -310,6 +317,8 @@ code, pre, kbd, samp {
 ```
 
 长篇中文书可另设经实测的紧凑阅读档，例如 `body { line-height: 1.6; }` 与 `p { margin: 0 0 1em; text-indent: 2em; }`；这组值与 Readest 的 CJK 覆盖默认值一致，适合用作对照样张，不替代上面的通用起点。行距不是平台常量，仍需用目标字号和屏宽实测；不要用 `!important` 阻止阅读器或读者调整。
+
+首行缩进作为通用写法直接写在 `p`（或正文段落类）上并用纯 `em`（中文 `2em`，兼顾多看可加 `duokan-text-indent: 2em`），不要用 `pt` / `px` / `cm` 等固定单位，不要把非零 `text-indent` 写在 `body` 上，也不要用全角空格凑缩进；同时通用版 `@page`、`body` 及包裹正文 `<p>` 的容器左右 `margin`/`padding` 均保持 `0`（页边距交给阅读器控制），一份 EPUB 即可通吃主流阅读器、无需单独做 Kindle 缩进变体，详见 [SPEC §5.5.2](SPEC-实现约束.md#552-正文首行缩进)。
 
 ### 墨水屏适配要点
 

@@ -1,12 +1,12 @@
 @charset "utf-8";
 
-@page { margin: .75em; padding: 0; }
+@page { margin: 0; padding: 0; }
 
 html { margin: 0; padding: 0; }
 
 body {
   margin: 0;
-  padding: .9em;
+  padding: 0;
   line-height: 1.68;
   overflow-wrap: break-word;
 }

@@ -219,6 +219,9 @@ cases:
   - id: hidden-footnotes-container
     title: 章末注释容器整组 display:none 时的 Kindle 转换与弹注
     fixture: "anonymous-hidden-footnotes.epub（书级私有，见书级制作说明）"
+  - id: kindle-kfx-left-space-indent
+    title: Kindle KFX 下 @page / body / 祖先容器非零左侧留白导致 text-indent: 2em 缩水
+    fixture: "anonymous-kindle-indent-test.epub（书级私有，见书级制作说明）"
 
 retired_cases:
   - id: 03b-poster-fullbleed
@@ -1165,6 +1168,17 @@ expectations:
     failed_page: none
     issue: "用户报告能播放并逐句高亮，未发现其他问题。"
     action: "补 Readest 版本号和播放中截图后可升为 pass；深色主题、跨页翻页跟随未单独确认。"
+  - reader: kindle_previewer
+    case: kindle-kfx-left-space-indent
+    status: warn
+    outcome: degraded
+    reader_version: pending-user-version
+    profile: "2026-12-25 用户 KPW6（6 号字）实机单变量对照；固件版本与截图未记录，暂记 kindle_previewer 栏位并降为 warn"
+    artifact: "anonymous-kindle-indent-test.epub（书级私有：同一本中文书的 Kindle 变体，指纹留在本地书级记录）"
+    failed_page: none
+    issue: "正文写标准 p { text-indent: 2em; } 且无根/正文字号声明，但在 KPW6 6 号字下原版（带 @page { margin: 0.75em } 与 body { padding: 0 0.5em }）首行缩进视觉仅约 1.5 字。将 Kindle 变体 @page 与 body 的左右 margin/padding 清零后，同一本里序与正文恢复满 2 字缩进，而保留外层 section 非零 padding-left 的作者简介页仍缩水——同书双盲对照印证 Kindle KFX 在存在非零左侧 margin/padding 时会把 em 缩进折算为页宽百分比。"
+    action: "SPEC §5.5.2 与 nav.audit `css-page-left-space`（info）已按通用写法记录（无需 Kindle 专用变体）；补 KPW6 固件版本、前后对照截图及 Apple Books / Reeden / Readest 零 padding 观感复核后再评估升级。"
+    workaround: "通用版直接将 @page、body 及包裹缩进段落的祖先容器左右 margin/padding 设为 0（页边距交由阅读器自身设置控制），一份 EPUB 即可兼容主流阅读器。"
 # 这是诚实的现状记录，不是结论。补测后请把对应条目从这里删除，并在上面的 expectations 段
 # 按 AGENTS.md「阅读器实测闭环」补 reader + status + reader_version + artifact + issue。
 untested_cases:

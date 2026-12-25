@@ -55,6 +55,7 @@
 | 右边被裁掉一截 | `body` 不要同时写 `width:100%` 和左右 `padding`，见 [SPEC §5.5](../final/SPEC-实现约束.md#55-正文页盒模型) |
 | 图片太大或太小 | 宽度用百分比写在 `figure` 上，图片用 `width:100%; height:auto`，见 [SPEC §5.6](../final/SPEC-实现约束.md#56-图片环绕兼容) |
 | 调大字号后版面挤坏 | 把 `px`、`vh` 改成 `em`、`%` |
+| 大字号或 Kindle 下首行缩进变窄（如 2 字变 1.5 字） | 先挑普通汉字开头段确认（避开 `“`、`《`、`（` 行首开标点挤压）；常见原因是 `@page`、`body` 或包裹 `<p>` 的容器写了非零左侧 `margin`/`padding`（会被 Kindle KFX 把 `2em` 折算成页宽 `%`），在通用版 `base.css` 直接清零即可，无需单拆 Kindle 变体；同时排查 `text-indent` 固定单位（`pt`/`px`/`cm`）、`body` 继承、Calibre 默认 `1.5em`/`5pt` 覆写与语言声明。见 [SPEC §5.5.2](../final/SPEC-实现约束.md#552-正文首行缩进) |
 | 夜间模式下插图看不清 | 透明底的黑线图在深色背景上会消失，见 [主题插图配方](../../templates/recipes/theme-adaptive-art/recipe.md) |
 | Apple Books 显示的还是旧版 | 先在书库里删掉旧书，再重新导入 |
 | Readest 显示的还是旧版 | 见 [阅读器 · Readest](readers.md#readest) |
